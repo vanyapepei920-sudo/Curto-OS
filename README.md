@@ -4,6 +4,10 @@ Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
 
 ## Скачать Curto-OS 0.5
 
+[![Скачать ISO на Mac](https://img.shields.io/badge/Скачать_ISO_на_Mac-0.5-0078D4?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS-Downloader-macOS.zip)
+
+**[Скачать ISO автоматически — macOS](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS-Downloader-macOS.zip)**. Это маленький ZIP с загрузчиком, который скачивает полный образ 5,37 ГБ без авторизации, объединяет части и проверяет SHA256. Распакуйте архив в Downloads и запустите `Download-Curto-OS.command`. Если Finder не запускает файл, откройте Терминал и выполните `bash "$HOME/Downloads/Download-Curto-OS.command"`. Готовый ISO появится в Downloads. Нужно около 8 ГБ свободного места. [Проверка полной загрузки и SHA256](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51672760270).
+
 **[Скачать ISO Curto-OS 0.5 (без регистрации)](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-1)** — постоянный выпуск из трёх частей ISO. [Проверка общедоступных ссылок (HTTP 200)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51672140439).
 
 Для получения полного ZIP через GitHub Actions сначала [войдите в GitHub](https://github.com/login?return_to=%2Fvanyapepei920-sudo%2FCurto-OS%2Factions%2Fruns%2F51662638580), затем откройте [страницу сборки](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580) и выберите Curto-OS-amd64 в Artifacts. Прямая ссылка на артефакт без авторизации выдаёт 404.
