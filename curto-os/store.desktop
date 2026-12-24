@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Curto-OS Store
+Name[ru]=Магазин Curto-OS
+Exec=plasma-discover
+Icon=plasmadiscover
+Terminal=false
+Categories=System;PackageManager;
