@@ -1,33 +1,31 @@
-# Curto OS
+# Curto-OS
 
-Curto OS 0.3 Gaming — тестовый Linux-дистрибутив на базе Kubuntu 24.04.5 LTS для amd64.
+Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
 
-## Скачать Curto OS 0.3 Gaming Edition
+## Скачать Curto-OS 0.4
 
-[![Скачать ISO в ZIP — 5,33 ГБ](https://img.shields.io/badge/Скачать_ISO_(ZIP)-5.33_ГБ-1788dc?style=for-the-badge&logo=github)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51615550731/artifacts/17780956593)
+**[Скачать весь ISO в ZIP — 5,36 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51619397171/artifacts/17782420756)** — внутри `Curto-OS-0.4-amd64.iso` и SHA256SUMS. Нужен вход в GitHub; доступно до 31.12.2026.
 
-**[Скачать целый ISO в ZIP](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51615550731/artifacts/17780956593)** — один архив, внутри `Curto-OS-0.3-amd64.iso` и контрольная сумма. Нужен вход в GitHub. Архив доступен до 31.12.2026.
-
-### Постоянные загрузки
-
-[Открыть выпуск v0.3](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/v0.3) или скачать все три части ISO.
+**[Постоянный выпуск 0.4](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.4-51619397171-1)** — три части ISO.
 
 | Файл | Размер |
 | --- | ---: |
-| [Curto-OS.iso.part00](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/v0.3/Curto-OS.iso.part00) | 1,89 ГБ |
-| [Curto-OS.iso.part01](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/v0.3/Curto-OS.iso.part01) | 1,89 ГБ |
-| [Curto-OS.iso.part02](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/v0.3/Curto-OS.iso.part02) | 1,55 ГБ |
-| [SHA256SUMS](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/v0.3/SHA256SUMS) | Контрольная сумма ISO |
-| [PARTS.sha256](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/v0.3/PARTS.sha256) | Контрольные суммы частей |
+| [Curto-OS.iso.part00](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part00) | 1,89 ГБ |
+| [Curto-OS.iso.part01](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part01) | 1,89 ГБ |
+| [Curto-OS.iso.part02](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part02) | 1,58 ГБ |
+| [SHA256SUMS](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/SHA256SUMS) | Контрольная сумма |
+| [PARTS.sha256](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/PARTS.sha256) | Контрольные суммы частей |
 
-Объедините части в один ISO по [инструкции для Windows, Linux и macOS](curto-os/README.md). [Журнал проверенной сборки](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51615550731).
+[Инструкция по объединению и установке](curto-os/README.md) · [Проверенная сборка](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51619397171) · [Предыдущая версия 0.3](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/v0.3)
 
-## Возможности системы
+## Возможности
 
-- Calamares и выбор рабочего стола: Liquid Glass, KDE Plasma, GNOME, Xfce, Cinnamon, MATE.
-- Центр управления, визуальные профили, Discover и Flatpak.
-- GameMode, MangoHud, Mesa Vulkan и ZRAM.
+- Шесть окружений рабочего стола и три режима оформления Plasma.
+- Центр управления, магазин приложений Discover и Flatpak.
+- ZRAM, GameMode, MangoHud, Vulkan, микрокоды Intel и AMD, аппаратно-зависимые профили питания.
+- Команда `update` для обновления APT и Flatpak; `curto-hardware` для диагностики.
+- Windows Space — выбираемый компонент установки с интерфейсом для виртуальной машины QEMU/KVM, виртуальным TPM и импортом EXE/MSI. Wine не используется. Требуется собственная лицензия и ISO Windows. Прямой запуск Win32 в Linux не реализован.
 
-Протестирована загрузка в BIOS и UEFI в QEMU. Установка на физический диск не проверена. Сборка для предварительного тестирования.
+Образ протестирован на загрузку в BIOS и UEFI в QEMU, проверены встроенные программы. Полная установка на физические диски, работа Windows-гостя и прирост FPS не проверены. Перед установкой рекомендуется тестирование в виртуальной машине и резервная копия.
 
-Исходный образ и скрипты перенесены из проверенной сборки 0.3 в `qwen-web-api`. Контрольная сумма ISO SHA256: `9994607aeccdd414ebdf1bc4225f36499b3fa7dedfd7bfa7b0cf6f7b1ea14e20`.
+SHA256 ISO: `d0c100a8151867ec8b822fd08e53b1039972a42705695d3fb1008a377ee3a72b`.
