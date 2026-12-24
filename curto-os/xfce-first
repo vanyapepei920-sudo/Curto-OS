@@ -3,7 +3,7 @@ set -eu
 stamp="$HOME/.config/curto/xfce-first-v1"
 test ! -e "$stamp" || exit 0
 mkdir -p "$(dirname "$stamp")"
-xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false
+xfconf-query -c xfwm4 -p /general/use_compositing -s false || xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false
 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s Adwaita-dark || true
 xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s breeze-dark || true
 xfconf-query -c xsettings -p /Gtk/DecorationLayout -n -t string -s 'menu:minimize,maximize,close' || true
