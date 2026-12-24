@@ -1,8 +1,8 @@
-name: Curto OS 0.3 Gaming
+name: Curto-OS 0.4
 on:
   push:
-    branches: [main]
-    paths: ['curto-os/**']
+    branches: [main, curto-0.4]
+    paths: ['curto-os/**', '.github/workflows/curto.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -46,7 +46,7 @@ jobs:
           set -euo pipefail
           split -b 1800M -d Curto*.iso Curto-OS.iso.part
           sha256sum Curto-OS.iso.part* > PARTS.sha256
-          tag="curto-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false --title "Curto OS 0.3 amd64 • Preview $GITHUB_RUN_NUMBER" --notes-file curto-os/README.md Curto-OS.iso.part* SHA256SUMS PARTS.sha256
+          tag="curto-0.4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false --title "Curto-OS 0.4 amd64 • Preview $GITHUB_RUN_NUMBER" --notes-file curto-os/README.md Curto-OS.iso.part* SHA256SUMS PARTS.sha256
           gh release view "$tag" --json assets,url --jq '.url, (.assets[] | [.name,.size,.url] | @tsv)'
           cat SHA256SUMS
