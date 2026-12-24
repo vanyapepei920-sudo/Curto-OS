@@ -5,11 +5,11 @@ on:
     paths: ['.github/workflows/check-downloads.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
       - name: Check anonymous HTTPS access to release assets
         run: |
@@ -21,12 +21,21 @@ jobs:
             test "$code" = 200
           done
           curl -fsSL "$base/SHA256SUMS" | grep -F 'b154739a1a2f7f5b8e51d6f002d10431fe3f8270fe5833206483708ce5ae246d'
-      - name: Check full ZIP without GitHub login
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test full Mac/Linux downloader without credentials
+        run: |
+          set -euxo pipefail
+          bash -n Download-Curto-OS.command
+          CURTO_DOWNLOAD_DIR="$RUNNER_TEMP/curto-verify" bash Download-Curto-OS.command
+          test -f "$RUNNER_TEMP/curto-verify/Curto-OS-0.5-amd64.iso"
+          chmod +x Download-Curto-OS.command
+          zip -9 Curto-OS-Downloader-macOS.zip Download-Curto-OS.command
+      - name: Publish small public macOS downloader
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          url='https://nightly.link/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580/Curto-OS-amd64.zip'
-          code=$(curl -fLsS --range 0-3 --max-filesize 1048576 --max-time 45 -o /tmp/curto-zip-magic -w '%{http_code}' "$url")
-          echo "Public ZIP: HTTP $code"
-          test "$code" = 206
-          python3 -c "assert open('/tmp/curto-zip-magic','rb').read()==bytes.fromhex('504b0304')"
-          echo 'ZIP signature verified'
+          gh release upload curto-0.5-51662638580-1 Curto-OS-Downloader-macOS.zip
+          curl -fsSLI --retry 3 'https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS-Downloader-macOS.zip' -o /dev/null -w 'Downloader: HTTP %{http_code}\n'
