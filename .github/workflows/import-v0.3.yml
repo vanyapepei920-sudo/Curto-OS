@@ -1,0 +1,44 @@
+name: Import verified Curto OS 0.3 ISO
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-v0.3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Download exact tested release and verify ISO
+        run: |
+          set -euxo pipefail
+          base=https://github.com/vanyapepei920-sudo/qwen-web-api/releases/download/curto-51613874515-1
+          for file in Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02 PARTS.sha256 SHA256SUMS; do
+            curl -fL --retry 5 --retry-delay 3 -o "$file" "$base/$file"
+          done
+          sha256sum -c PARTS.sha256
+          cat Curto-OS.iso.part0[012] > Curto-OS-0.3-amd64.iso
+          echo '9994607aeccdd414ebdf1bc4225f36499b3fa7dedfd7bfa7b0cf6f7b1ea14e20  Curto-OS-0.3-amd64.iso' | sha256sum -c
+          sha256sum -c SHA256SUMS
+      - name: Publish original verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.3 --target "$GITHUB_SHA" --prerelease --title "Curto OS 0.3 Gaming Edition (amd64)" --notes-file curto-os/README.md Curto-OS.iso.part0[012] PARTS.sha256 SHA256SUMS
+          gh release view v0.3 --json url,assets --jq '.url, (.assets[] | [.name,.size,.url] | @tsv)'
+      - name: Upload full ISO ZIP
+        uses: actions/upload-artifact@v6
+        with:
+          name: Curto-OS-0.3-amd64
+          path: |
+            Curto-OS-0.3-amd64.iso
+            SHA256SUMS
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
