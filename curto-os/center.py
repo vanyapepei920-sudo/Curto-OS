@@ -44,7 +44,8 @@ class Center(QWidget):
         for name,desc in [('CPU','Загрузка процессора'),('RAM','Использование памяти'),('DISK','Свободное место')]:
             f,v=card(name,desc);val=text('—','metric');bar=QProgressBar();bar.setTextVisible(False);v.addWidget(val);v.addWidget(bar);self.metrics[name]=(val,bar);metrics.addWidget(f,1)
         root.addLayout(metrics)
-        cpu=next((x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name') and ':' in x),'CPU')
+        try: cpu=next((x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name') and ':' in x),'CPU')
+        except OSError: cpu='CPU'
         drivers=set()
         for p in Path('/sys/devices/system/cpu/cpufreq').glob('policy*/scaling_driver'):
             try: drivers.add(p.read_text().strip())
