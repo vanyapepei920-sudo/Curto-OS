@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+for i in {1..100}; do
+  if pgrep -u 1000 -x xfce4-session >/dev/null && pgrep -u 1000 -x xfwm4 >/dev/null; then
+    echo CURTO_XFCE_OK > /dev/ttyS0
+    free -m > /dev/ttyS0
+    swapon --show > /dev/ttyS0
+    exit 0
+  fi
+  sleep 3
+done
+journalctl -u curto-live-mode.service -u sddm.service --no-pager -n 50 > /dev/ttyS0 || true
+exit 1
