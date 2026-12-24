@@ -58,4 +58,4 @@ case "${2:-on}" in
  *) exit 2 ;;
 esac
 printf 'Curto-OS\nVersion=0.5\nBase=Kubuntu 24.04.5 LTS\nDesktop=%s\nWindowsSpace=%s\n' "$1" "${2:-on}" > /etc/curto-release
-rm -f /etc/systemd/system/graphical.target.wants/curto-live-mode.service /etc/systemd/system/curto-live-mode.service /usr/bin/calamares.curto-real /etc/systemd/system/multi-user.target.wants/curto-check.service /etc/systemd/system/curto-check.service
+rm -f /usr/share/applications/curto-installer.desktop /etc/systemd/system/graphical.target.wants/curto-lite-check.service /etc/systemd/system/curto-lite-check.service /etc/systemd/system/graphical.target.wants/curto-live-mode.service /etc/systemd/system/curto-live-mode.service /usr/bin/calamares.curto-real /etc/systemd/system/multi-user.target.wants/curto-check.service /etc/systemd/system/curto-check.service
