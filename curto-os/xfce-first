@@ -12,7 +12,7 @@ for p in $(xfconf-query -c xfce4-desktop -l | grep '/last-image$' || true); do
 done
 mkdir -p "$HOME/.config/autostart"
 # Xfce uses its own lightweight file index/menu; avoid starting KDE-specific helpers.
-for i in baloo_file.desktop org.kde.discover.notifier.desktop; do
+for i in baloo_file.desktop; do
   printf '[Desktop Entry]\nType=Application\nName=Curto Lite\nHidden=true\n' > "$HOME/.config/autostart/$i"
 done
 touch "$stamp"
