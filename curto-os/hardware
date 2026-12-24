@@ -3,7 +3,7 @@ set -euo pipefail
 printf '%s\n' 'Curto-OS — оборудование'
 lscpu | grep -E '^(Architecture|CPU\(s\)|Vendor ID|Model name|Virtualization):' || true
 printf '\nДрайверы управления частотой CPU:\n'
-for p in /sys/devices/system/cpu/cpufreq/policy*/scaling_driver; do [[ -r "$p" ]] && cat "$p"; done | sort -u
+for p in /sys/devices/system/cpu/cpufreq/policy*/scaling_driver; do [[ -r "$p" ]] && cat "$p"; done | sort -u || true
 printf '\nДоступные профили питания:\n'
 powerprofilesctl list || true
 printf '\nZRAM и swap:\n'
