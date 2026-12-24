@@ -1,0 +1,12 @@
+[Unit]
+Description=Curto-OS Lite graphical verification
+ConditionKernelCommandLine=curto.test=1
+After=display-manager.service curto-live-mode.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=330
+ExecStart=/usr/local/sbin/curto-lite-check
+
+[Install]
+WantedBy=graphical.target
