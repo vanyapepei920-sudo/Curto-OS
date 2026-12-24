@@ -36,5 +36,19 @@ if [[ -n ${pkg:-} ]]; then
     fi
   done
 fi
-printf 'Curto OS 0.3 (Kubuntu 24.04.5 LTS)\nDesktop=%s\n' "$1" > /etc/curto-release
+case "${2:-on}" in
+ on)
+   if getent group kvm >/dev/null; then
+     while IFS=: read -r user _ uid _ _ home _; do
+       if [[ "$uid" -ge 1000 && "$uid" -lt 60000 && "$home" == /home/* && -d "$home" ]]; then usermod -aG kvm "$user"; fi
+     done < /etc/passwd
+   fi
+   ;;
+ off)
+   rm -f /usr/local/bin/curto-windows /usr/share/applications/curto-windows.desktop
+   apt-get -y remove qemu-system-x86 qemu-system-gui qemu-utils swtpm swtpm-tools
+   ;;
+ *) exit 2 ;;
+esac
+printf 'Curto-OS\nVersion=0.4\nBase=Kubuntu 24.04.5 LTS\nDesktop=%s\nWindowsSpace=%s\n' "$1" "${2:-on}" > /etc/curto-release
 rm -f /usr/bin/calamares.curto-real /etc/systemd/system/multi-user.target.wants/curto-check.service /etc/systemd/system/curto-check.service
