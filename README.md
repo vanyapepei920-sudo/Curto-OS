@@ -2,30 +2,33 @@
 
 Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
 
-## Скачать Curto-OS 0.4
+## Скачать Curto-OS 0.5
 
-**[Скачать весь ISO в ZIP — 5,36 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51619397171/artifacts/17782420756)** — внутри `Curto-OS-0.4-amd64.iso` и SHA256SUMS. Нужен вход в GitHub; доступно до 31.12.2026.
+**[Скачать весь ISO в ZIP — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580/artifacts/17799626731)** — внутри `Curto-OS-0.5-amd64.iso` и SHA256SUMS. Нужен вход в GitHub; архив доступен до 31.12.2026.
 
-**[Постоянный выпуск 0.4](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.4-51619397171-1)** — три части ISO.
+**[Постоянный выпуск 0.5](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-1)** — три части ISO.
 
 | Файл | Размер |
 | --- | ---: |
-| [Curto-OS.iso.part00](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part00) | 1,89 ГБ |
-| [Curto-OS.iso.part01](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part01) | 1,89 ГБ |
-| [Curto-OS.iso.part02](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/Curto-OS.iso.part02) | 1,58 ГБ |
-| [SHA256SUMS](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/SHA256SUMS) | Контрольная сумма |
-| [PARTS.sha256](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.4-51619397171-1/PARTS.sha256) | Контрольные суммы частей |
+| [Curto-OS.iso.part00](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS.iso.part00) | 1,89 ГБ |
+| [Curto-OS.iso.part01](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS.iso.part01) | 1,89 ГБ |
+| [Curto-OS.iso.part02](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/Curto-OS.iso.part02) | 1,60 ГБ |
+| [SHA256SUMS](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/SHA256SUMS) | Контрольная сумма |
+| [PARTS.sha256](https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1/PARTS.sha256) | Контрольные суммы частей |
 
-[Инструкция по объединению и установке](curto-os/README.md) · [Проверенная сборка](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51619397171) · [Предыдущая версия 0.3](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/v0.3)
+[Инструкция](curto-os/README.md) · [Проверенная сборка](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580) · [Версия 0.4](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.4-51619397171-1)
 
-## Возможности
+## Curto-OS Lite
 
-- Шесть окружений рабочего стола и три режима оформления Plasma.
-- Центр управления, магазин приложений Discover и Flatpak.
-- ZRAM, GameMode, MangoHud, Vulkan, микрокоды Intel и AMD, аппаратно-зависимые профили питания.
-- Команда `update` для обновления APT и Flatpak; `curto-hardware` для диагностики.
-- Windows Space — выбираемый компонент установки с интерфейсом для виртуальной машины QEMU/KVM, виртуальным TPM и импортом EXE/MSI. Wine не используется. Требуется собственная лицензия и ISO Windows. Прямой запуск Win32 в Linux не реализован.
+- Xfce без интернета, минимум визуальных эффектов, адаптивный ZRAM.
+- Автоматический выбор облегчённого режима на MacBook Pro/Air 2011 и других старых компьютерах. В GRUB можно выбрать Lite или Full.
+- Intel HD Graphics 3000 и старые AMD Radeon: в образе проверено наличие модулей i915/radeon и Mesa crocus/r600. Broadcom: `curto-wifi` помогает определить адаптер, `curto-wifi --b43` устанавливает прошивку для совместимых адаптеров через интернет.
+- На Intel Mac при включении удерживайте Option (Alt) и выберите EFI Boot, если USB определяется прошивкой. Предварительно сделайте резервную копию. При проблемах с графикой можно попробовать safe graphics.
+- Сохранены шесть оболочек, Curto-OS Store, `update`, `curto-hardware`, GameMode и опциональный Windows Space (QEMU/KVM, собственный ISO и лицензия Windows).
+- Рекомендуются 4 ГиБ RAM и SSD. Поддерживаются 64-битные Intel/AMD; 32-битные ПК и Apple Silicon не поддерживаются.
 
-Образ протестирован на загрузку в BIOS и UEFI в QEMU, проверены встроенные программы. Полная установка на физические диски, работа Windows-гостя и прирост FPS не проверены. Перед установкой рекомендуется тестирование в виртуальной машине и резервная копия.
+## Тестирование
 
-SHA256 ISO: `d0c100a8151867ec8b822fd08e53b1039972a42705695d3fb1008a377ee3a72b`.
+Пройдены BIOS и UEFI в QEMU, а также запуск Xfce на виртуальном Sandy Bridge с 2,5 ГиБ RAM. На момент запуска Xfce в тесте использовалось 504 МиБ памяти; это моментальный снимок, а не тест нагрузки. Физические MacBook, их Wi-Fi, сон, звук и игры не проверены. Изношенный HDD или неисправный GPU могут ограничивать работу.
+
+SHA256 ISO: `b154739a1a2f7f5b8e51d6f002d10431fe3f8270fe5833206483708ce5ae246d`.
