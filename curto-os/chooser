@@ -2,7 +2,7 @@
 set -eu
 real=/usr/bin/calamares.curto-real
 case " $* " in *" --version "*|*" --help "*|*" -v "*) exec "$real" "$@";; esac
-title="Curto OS 0.3  •  Рабочий стол"
+title="Curto-OS  •  Рабочий стол"
 choice=$(kdialog --title "$title" --radiolist "Выберите окружение. Дополнительные сеансы устанавливаются рядом с KDE.\nДля них подключитесь к интернету до начала установки." \
  liquid "Liquid Glass  ·  KDE Plasma с эффектом размытия" on \
  kde "KDE Plasma  ·  стандартный вид Kubuntu" off \
@@ -23,5 +23,12 @@ if (( EUID != 0 )); then
   kdialog --error "Запустите установщик через системный ярлык с правами администратора."
   exit 1
 fi
-printf 'dontChroot: false\ntimeout: 3600\nscript:\n  - "/usr/local/sbin/curto-setup %s"\n' "$choice" > /etc/calamares/modules/curto.conf
+windows=off
+if kdialog --title "Curto-OS · Windows Space" --yesnocancel "Добавить Windows Space? Компонент использует QEMU/KVM, собственный интерфейс Curto-OS и отдельную виртуальную машину. Wine не используется. Windows ISO и лицензия необходимы отдельно."; then
+  windows=on
+else
+  rc=$?
+  [[ $rc == 1 ]] || exit 0
+fi
+printf 'dontChroot: false\ntimeout: 3600\nscript:\n  - "/usr/local/sbin/curto-setup %s %s"\n' "$choice" "$windows" > /etc/calamares/modules/curto.conf
 exec "$real" "$@"
