@@ -21,3 +21,12 @@ jobs:
             test "$code" = 200
           done
           curl -fsSL "$base/SHA256SUMS" | grep -F 'b154739a1a2f7f5b8e51d6f002d10431fe3f8270fe5833206483708ce5ae246d'
+      - name: Check full ZIP without GitHub login
+        run: |
+          set -euo pipefail
+          url='https://nightly.link/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580/Curto-OS-amd64.zip'
+          code=$(curl -fLsS --range 0-3 --max-filesize 1048576 --max-time 45 -o /tmp/curto-zip-magic -w '%{http_code}' "$url")
+          echo "Public ZIP: HTTP $code"
+          test "$code" = 206
+          python3 -c "assert open('/tmp/curto-zip-magic','rb').read()==bytes.fromhex('504b0304')"
+          echo 'ZIP signature verified'
