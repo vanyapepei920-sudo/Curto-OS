@@ -1,0 +1,23 @@
+name: Verify public ISO download links
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-downloads.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check anonymous HTTPS access to release assets
+        run: |
+          set -euxo pipefail
+          base=https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-1
+          for name in Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02 SHA256SUMS PARTS.sha256; do
+            code=$(curl -fsSLI --retry 2 -o /dev/null -w '%{http_code}' "$base/$name")
+            echo "$name: HTTP $code"
+            test "$code" = 200
+          done
+          curl -fsSL "$base/SHA256SUMS" | grep -F 'b154739a1a2f7f5b8e51d6f002d10431fe3f8270fe5833206483708ce5ae246d'
