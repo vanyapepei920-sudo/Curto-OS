@@ -35,15 +35,25 @@ def totals():
     except (OSError,ValueError,IndexError): return (0,0)
 class Center(QWidget):
     def __init__(self):
-        super().__init__();self.setWindowTitle('Curto Control Center');self.resize(920,690);self.setMinimumSize(680,550)
+        super().__init__();self.setWindowTitle('Curto-OS Control Center');self.resize(1040,850);self.setMinimumSize(740,680)
         root=QVBoxLayout(self);root.setContentsMargins(26,22,26,22);root.setSpacing(14)
-        top=QHBoxLayout();head=QVBoxLayout();head.addWidget(text('CURTO  /  CONTROL CENTER','hero'));head.addWidget(text('Curto OS 0.3 • Игры, оформление и приложения','muted'));top.addLayout(head,1)
-        self.badge=text('●  СИСТЕМА В СЕТИ','muted');self.badge.setText('●  ЛОКАЛЬНАЯ СИСТЕМА');top.addWidget(self.badge);root.addLayout(top)
+        top=QHBoxLayout();head=QVBoxLayout();head.addWidget(text('Curto-OS','hero'));head.addWidget(text('Curto-OS • Система, оформление и игры','muted'));top.addLayout(head,1)
+        self.badge=text('CONTROL CENTER  /  0.4','muted');top.addWidget(self.badge);root.addLayout(top)
         metrics=QHBoxLayout()
         self.metrics={}
         for name,desc in [('CPU','Загрузка процессора'),('RAM','Использование памяти'),('DISK','Свободное место')]:
             f,v=card(name,desc);val=text('—','metric');bar=QProgressBar();bar.setTextVisible(False);v.addWidget(val);v.addWidget(bar);self.metrics[name]=(val,bar);metrics.addWidget(f,1)
         root.addLayout(metrics)
+        cpu=next((x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name') and ':' in x),'CPU')
+        drivers=set()
+        for p in Path('/sys/devices/system/cpu/cpufreq').glob('policy*/scaling_driver'):
+            try: drivers.add(p.read_text().strip())
+            except OSError: pass
+        f,v=card('Процессор',cpu+' • '+(', '.join(sorted(drivers)) or 'Автоматическое управление ядром'))
+        row=QHBoxLayout()
+        for mode,label in [('power-saver','Экономия'),('balanced','Баланс CPU'),('performance','Производительность CPU')]:
+            b=QPushButton(label);b.clicked.connect(lambda _,m=mode:self.power(m));b.setEnabled(bool(shutil.which('powerprofilesctl')));row.addWidget(b,1)
+        v.addLayout(row);self.powerstatus=text('Доступность зависит от процессора и прошивки.','muted');v.addWidget(self.powerstatus);root.addWidget(f)
         f,v=card('Производительность','Выберите нагрузку эффектов Plasma. Профиль меняет оформление и скорость анимаций, без разгона железа.')
         row=QHBoxLayout();self.buttons={}
         for key,label in [('ultra','Liquid Ultra\nБольше эффектов'),('balanced','Balanced\nЛёгкое размытие'),('performance','Performance\nМинимум эффектов')]:
@@ -57,7 +67,11 @@ class Center(QWidget):
         f,v=card('Игровые инструменты','GameMode и MangoHud предустановлены. В параметрах запуска Steam используйте команду ниже.')
         b=QPushButton('Скопировать параметры Steam');b.clicked.connect(self.copy);v.addWidget(b)
         b=QPushButton('Открыть системный монитор');b.clicked.connect(lambda:spawn(['plasma-systemmonitor']));v.addWidget(b);self.msg=text('gamemoderun mangohud %command%','muted');v.addWidget(self.msg);lower.addWidget(f,1)
-        root.addLayout(lower);root.addStretch()
+        root.addLayout(lower)
+        tools=QHBoxLayout()
+        for label,cmd in [('Обновить Curto-OS',['konsole','-e','/usr/local/bin/update']),('Windows Space',['/usr/local/bin/curto-windows']),('Оборудование',['konsole','--hold','-e','/usr/local/bin/curto-hardware'])]:
+            b=QPushButton(label);b.clicked.connect(lambda _,c=cmd:spawn(c));b.setEnabled(bool(shutil.which(cmd[0])));tools.addWidget(b,1)
+        root.addLayout(tools);root.addStretch()
         self.prev=totals();self.refresh();self.timer=QTimer(self);self.timer.timeout.connect(self.refresh);self.timer.start(2500);self.sync()
     def sync(self):
         try: current=(Path.home()/'.config/curto/profile').read_text().strip()
@@ -66,9 +80,15 @@ class Center(QWidget):
         for k,b in self.buttons.items(): b.setChecked(k==current);b.setEnabled(kde)
         self.profile_status.setText(('Активный профиль: '+current if current else 'Настройки Plasma ещё не изменены.') if kde else 'Профили эффектов доступны в KDE Plasma.')
     def apply(self,key):
-        p=subprocess.run(['/usr/local/bin/curto-profile',key],capture_output=True,timeout=10)
+        try: p=subprocess.run(['/usr/local/bin/curto-profile',key],capture_output=True,timeout=10)
+        except (OSError,subprocess.TimeoutExpired): QMessageBox.warning(self,'Curto','Не удалось применить профиль.');self.sync();return
         self.sync()
         if p.returncode: QMessageBox.warning(self,'Curto','Не удалось применить профиль.')
+    def power(self,mode):
+        try:
+            p=subprocess.run(['powerprofilesctl','set',mode],capture_output=True,text=True,timeout=8)
+            self.powerstatus.setText('Профиль CPU: '+mode if p.returncode==0 else 'Профиль недоступен на этом устройстве.')
+        except (OSError,subprocess.TimeoutExpired):self.powerstatus.setText('Служба профилей недоступна.')
     def copy(self):
         QApplication.clipboard().setText('gamemoderun mangohud %command%');self.msg.setText('Параметры скопированы.')
     def flathub(self):
