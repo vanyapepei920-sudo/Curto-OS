@@ -23,8 +23,8 @@ done
 mkdir -p "$root/run"
 mount -t tmpfs -o size=32m tmpfs "$root/run"
 chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 update
-chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends plasma-discover plasma-discover-backend-flatpak packagekit flatpak gamemode mangohud zram-tools python3-pyqt5 mesa-vulkan-drivers intel-microcode amd64-microcode power-profiles-daemon qemu-system-x86 qemu-system-gui qemu-utils ovmf swtpm swtpm-tools
+chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends plasma-discover plasma-discover-backend-flatpak packagekit flatpak gamemode mangohud zram-tools python3-pyqt5 mesa-vulkan-drivers intel-microcode amd64-microcode power-profiles-daemon qemu-system-x86 qemu-system-gui qemu-utils ovmf swtpm swtpm-tools xfce4 xfce4-terminal xfce4-power-manager network-manager-gnome pavucontrol gnome-themes-extra b43-fwcutter pciutils usbutils libgl1-mesa-dri xserver-xorg-input-libinput
 chroot "$root" apt-get clean
-printf 'ALGO=lz4\nPERCENT=25\nPRIORITY=100\n' > "$root/etc/default/zramswap"
+printf '# Curto adaptive ZRAM\nALGO=lz4\nPERCENT=25\nPRIORITY=100\n' > "$root/etc/default/zramswap"
 chroot "$root" systemctl enable zramswap.service
 chroot "$root" dpkg-query -W -f='${Package}\t${Version}\n' > changes/casper/filesystem.manifest
