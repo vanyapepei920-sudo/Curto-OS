@@ -9,7 +9,7 @@ rm -f "$root/etc/os-release"
 mv "$root/etc/os-release.curto" "$root/etc/os-release"
 printf 'Curto-OS \\n \\l\n' > "$root/etc/issue"
 printf 'Curto-OS\n' > "$root/etc/issue.net"
-printf 'Curto-OS\nVersion=0.4\nBase=Kubuntu 24.04.5 LTS\n' > "$root/etc/curto-release"
+printf 'Curto-OS\nVersion=0.5\nBase=Kubuntu 24.04.5 LTS\n' > "$root/etc/curto-release"
 if [[ -f "$root/etc/lsb-release" ]]; then sed -i 's/^DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION="Curto-OS"/' "$root/etc/lsb-release"; fi
 for dir in "$root/etc/calamares/branding" "$root/usr/share/calamares/branding"; do
   [[ -d "$dir" ]] || continue
