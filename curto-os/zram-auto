@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+file=/etc/default/zramswap
+grep -qx '# Curto adaptive ZRAM' "$file" || exit 0
+ram=$(awk '/^MemTotal:/{print $2;exit}' /proc/meminfo)
+if (( ram < 5242880 )); then size=50
+elif (( ram < 9437184 )); then size=35
+else size=25
+fi
+sed -i "s/^PERCENT=.*/PERCENT=$size/" "$file"
