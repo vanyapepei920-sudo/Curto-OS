@@ -1,0 +1,31 @@
+name: Publish complete raw Curto-OS ISO
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-raw-iso.yml'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Reassemble and verify the full installation image
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://github.com/vanyapepei920-sudo/Curto-OS/releases/download/curto-0.5-51662638580-3
+          for n in 00 01 02; do
+            curl -fL --retry 4 --connect-timeout 20 --speed-time 90 --speed-limit 1024 -o "Curto-OS.iso.part$n" "$base/Curto-OS.iso.part$n"
+          done
+          cat Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02 > Curto-OS.iso
+          test "$(stat -c '%s' Curto-OS.iso)" = 5370740736
+          echo '2ef8592f405842843fd91b238df718cbb2d91950af2db4296cd5d43f5c3f82be  Curto-OS.iso' | sha256sum -c
+          rm Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02
+      - name: Upload single raw ISO to GitHub
+        uses: actions/upload-artifact@v7
+        with:
+          path: Curto-OS.iso
+          archive: false
+          retention-days: 90
+          if-no-files-found: error
