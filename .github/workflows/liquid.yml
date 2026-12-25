@@ -1,0 +1,49 @@
+name: Build Curto Liquid ISO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Dependencies and verified Kubuntu base
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends squashfs-tools xorriso qemu-system-x86 ovmf acl librsvg2-bin
+          curl -fL --retry 4 -o upstream.iso https://cdimage.ubuntu.com/kubuntu/releases/24.04/release/kubuntu-24.04.5-desktop-amd64.iso
+          echo 'ae59e59c54337bcd8f8e60825b4a3f58797121ae0e89855524ffc92b8075c1d6  upstream.iso' | sha256sum -c
+          mkdir media
+          sudo mount -o loop,ro upstream.iso media
+      - name: Build bootable image
+        run: bash scripts/build.sh
+      - name: Test BIOS and UEFI
+        run: bash scripts/smoke.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: boot-logs
+          path: "*.log"
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Curto-Liquid-amd64
+          path: |
+            Curto-Liquid-amd64.iso
+            SHA256SUMS
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publish preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          split -b 1800M -d Curto-Liquid-amd64.iso Curto-Liquid-amd64.iso.part
+          sha256sum Curto-Liquid-amd64.iso.part* > PARTS.sha256
+          gh release create "liquid-0.1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Curto Liquid 0.1 Preview" --notes "Complete ISO in Actions. Concatenate release parts in numeric order and verify SHA256SUMS. Manual install test pending." Curto-Liquid-amd64.iso.part* SHA256SUMS PARTS.sha256

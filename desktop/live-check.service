@@ -1,0 +1,9 @@
+[Unit]
+Description=Curto Liquid boot validation
+After=local-fs.target
+ConditionPathExists=/cdrom/casper/filesystem.squashfs
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'test -x /usr/bin/calamares.curto-real && test -x /usr/local/sbin/curto-configure && test -f /usr/share/xsessions/xfce.desktop && bash -n /usr/bin/calamares && bash -n /usr/local/sbin/curto-configure && echo CURTO_LIQUID_LIVE_OK > /dev/ttyS0'
+[Install]
+WantedBy=multi-user.target

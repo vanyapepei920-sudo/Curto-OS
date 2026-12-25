@@ -1,21 +1,10 @@
-# Curto-OS
+# Curto OS Liquid — 0.1 Preview
+Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## [⬇ Скачать Curto-OS 0.5 — ISO, 5,37 ГБ](https://gofile.io/d/aKekQB7c)
+## Install
+Download **Curto-Liquid-amd64** from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions) or numbered ISO parts from [Releases](https://github.com/vanyapepei920-sudo/Curto-OS/releases). Verify SHA256SUMS; concatenate the parts in numerical order if needed. Write the image to a USB drive (erases that USB drive). Boot and launch Install Curto OS.
 
-Полный файл Curto-OS.iso размещён на временном зеркале Gofile. На странице зеркала нажмите Download. Не требуется вход в GitHub; объединять части не нужно. Бесплатное зеркало может стать недоступным после 10 дней без скачиваний. Постоянный выпуск в трёх частях сохранён во вкладке Releases GitHub.
+The wizard configures Wi-Fi (NetworkManager), then offers Liquid, KDE or Xfce offline, and GNOME or Cinnamon online. Calamares handles language, time zone, keyboard, disk partitioning and user account. Plasma is retained as a fallback session. Wi-Fi hardware support depends on firmware. For enterprise Wi-Fi, use the live desktop network panel.
 
-SHA256 ISO: `2ef8592f405842843fd91b238df718cbb2d91950af2db4296cd5d43f5c3f82be`.
-
-## Curto-OS Lite
-
-- Xfce без интернета, минимум визуальных эффектов, адаптивный ZRAM.
-- Автоматический выбор облегчённого режима на MacBook Pro/Air 2011 и других старых компьютерах. В GRUB можно выбрать Lite или Full.
-- Intel HD Graphics 3000 и старые AMD Radeon: в образе проверено наличие модулей i915/radeon и Mesa crocus/r600. Broadcom: `curto-wifi` помогает определить адаптер, `curto-wifi --b43` устанавливает прошивку для совместимых адаптеров через интернет.
-- На Intel Mac при включении удерживайте Option (Alt) и выберите EFI Boot, если USB определяется прошивкой. Предварительно сделайте резервную копию. При проблемах с графикой можно попробовать safe graphics.
-- Сохранены шесть оболочек, Curto-OS Store, `update`, `curto-hardware`, GameMode и опциональный Windows Space (QEMU/KVM, собственный ISO и лицензия Windows).
-- Рекомендуются 4 ГиБ RAM и SSD. Поддерживаются 64-битные Intel/AMD; 32-битные ПК и Apple Silicon не поддерживаются.
-
-## Тестирование
-
-Пройдены BIOS и UEFI в QEMU, а также запуск Xfce на виртуальном Sandy Bridge с 2,5 ГиБ RAM. На момент запуска Xfce в тесте использовалось 504 МиБ памяти; это моментальный снимок, а не тест нагрузки. Физические MacBook, их Wi-Fi, сон, звук и игры не проверены. Изношенный HDD или неисправный GPU могут ограничивать работу.
-
+## Build
+GitHub Actions verifies the upstream Kubuntu image, remasters it, verifies media checksums and boots BIOS/UEFI in QEMU before publishing a preview. Manual full disk installation testing is still required. Older releases are legacy and do not contain this source replacement.

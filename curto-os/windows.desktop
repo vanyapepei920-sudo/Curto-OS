@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Windows Space
-Comment=Curto-OS Windows virtual machine and executable import
-Exec=/usr/local/bin/curto-windows %f
-Icon=computer
-Terminal=false
-Categories=System;Emulator;
-MimeType=application/x-ms-dos-executable;application/x-msi;application/vnd.microsoft.portable-executable;
