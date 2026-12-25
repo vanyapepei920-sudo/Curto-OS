@@ -1,6 +1,6 @@
 # Curto-OS
 
-[![Скачать Curto-OS 0.5 — ZIP, 5.37 GB](https://img.shields.io/badge/Скачать%20Curto--OS%200.5-ZIP%20%7C%205.37%20GB-2563eb?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51728963659/artifacts/17826845445)
+## [⬇ Скачать Curto-OS 0.5 — ZIP, 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51728963659/artifacts/17826845445)
 
 Полный установочный ISO внутри ZIP. Для скачивания войдите в GitHub. Архив доступен до 25.03.2027.
 
