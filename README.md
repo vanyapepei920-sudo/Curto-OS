@@ -1,8 +1,8 @@
 # Curto-OS
 
-## [⬇ Скачать Curto-OS 0.5 — ZIP, 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51662638580/artifacts/17834151747)
+## [⬇ Скачать Curto-OS 0.5 — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-3)
 
-Полный установочный ISO внутри ZIP. Для скачивания войдите в GitHub.
+Публичный выпуск GitHub без авторизации. ISO разделён на три части; скачайте их и объедините. Скачивание одним файлом временно недоступно.
 
 SHA256 ISO: `2ef8592f405842843fd91b238df718cbb2d91950af2db4296cd5d43f5c3f82be`.
 
