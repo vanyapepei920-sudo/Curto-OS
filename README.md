@@ -1,25 +1,8 @@
 # Curto-OS
 
-Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
+[![Скачать Curto-OS 0.5 — ZIP, 5.37 GB](https://img.shields.io/badge/Скачать%20Curto--OS%200.5-ZIP%20%7C%205.37%20GB-2563eb?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51728963659/artifacts/17826845445)
 
-## [⬇ Скачать Curto-OS 0.5 в ZIP — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51728963659)
-
-Откроется обычная страница GitHub Actions. Войдите в GitHub и в разделе **Artifacts** нажмите **Curto-OS-0.5-amd64-full-ISO**. Внутри ZIP — полный установочный ISO, не загрузчик. Архив доступен до 25.03.2027. GitHub сам перенаправляет запрос на хранилище при скачивании; временный адрес хранилища в README не используется.
-
-[Постоянный публичный выпуск (три части ISO, без регистрации)](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-1).
-
-[Инструкция по установке](curto-os/README.md).
-
-### Если браузер показывает белый экран (macOS)
-
-Откройте Терминал на Mac и выполните одну команду. Она скачивает проверенный скрипт из этого репозитория, получает публичные части через Releases, собирает ISO и проверяет SHA256. На выходе будет настоящий файл ISO в папке Downloads, без распаковки архива. Нужно около 11 ГБ свободного места. При прерывании сети повторите ту же команду, скачивание возобновится с сохранённых частей.
-
-```bash
-tmp=$(mktemp -d) && curl -fL --retry 3 'https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/ba66b0a3c8b56988f0c811503c279bae3afc9e46/Download-Curto-OS.command' -o "$tmp/Download-Curto-OS.command" && bash "$tmp/Download-Curto-OS.command"
-```
-
-[Проверка возобновления и контрольной суммы всего ISO](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51731771284).
-
+Полный установочный ISO внутри ZIP. Для скачивания войдите в GitHub. Архив доступен до 25.03.2027.
 
 ## Curto-OS Lite
 
