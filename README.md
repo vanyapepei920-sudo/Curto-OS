@@ -1,16 +1,16 @@
-# Curto OS Liquid — 0.1 Preview
+# Curto OS Liquid — 0.2.2 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid — ISO в ZIP, 5,34 ГБ](https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC%20CURTO%20OS%20%E2%86%93-5.34%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51817477344/artifacts/17861516511)
+[![Скачать Curto OS Liquid 0.2.2 — ISO в ZIP, 5.35 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.35%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51839974173/artifacts/17869333911)
 
-**Curto Liquid 0.1 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 25 марта 2027 г. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.2.2 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-25. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto Settings — 0.2.2 (next build)
+## Curto Settings — 0.2.2
 
 - Support requests to public GitHub Issues, with an explicit confirmation screen.
 - In-app ticket chat with automatic refresh, and an operator view for accounts with repository write access. Request remote help and open KDE's client/server from the same app; the computer owner confirms access.
@@ -19,7 +19,7 @@ Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired 
 - Graphical administrator authentication via PolicyKit using the local administrator password.
 - Automatic Ubuntu security updates, package updates through Discover and Curto release notifications. Curto-specific DEB updates require user approval.
 
-The download button above currently points to 0.1 until the new build succeeds. Existing Curto installations can install the new center DEB from the 0.2.2 release using their package manager after verifying CURTO-DEB.sha256.
+Existing Curto installations can install the new center DEB from the 0.2.2 release using their package manager after verifying CURTO-DEB.sha256.
 
 ## Install
 Download **Curto-Liquid-amd64** from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions) or numbered ISO parts from [Releases](https://github.com/vanyapepei920-sudo/Curto-OS/releases). Verify SHA256SUMS; concatenate the parts in numerical order if needed. Write the image to a USB drive (erases that USB drive). Boot and launch Install Curto OS.
