@@ -1,0 +1,48 @@
+name: Remove published Curto-OS ISO files
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-published-iso.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Delete only published installation images and related checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[] | {tag_name, assets: [.assets[] | {id,name,size}]}' > /tmp/curto-releases.jsonl
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" --jq '.artifacts[] | {id,name,size_in_bytes}' > /tmp/curto-artifacts.jsonl
+          python3 - <<'PY' > /tmp/curto-remove.tsv
+          import json,re
+          for line in open('/tmp/curto-releases.jsonl'):
+              release=json.loads(line)
+              assets=release['assets']
+              images=[a for a in assets if re.search(r'\.iso(?:\.|$)',a['name'],re.I) or (a['size']>100_000_000 and re.search(r'\.(zip|7z|tar|gz|xz|zst|rar)$',a['name'],re.I))]
+              for a in assets:
+                  if a in images or (images and a['name'].lower() in {'sha256sums','parts.sha256','sha256sums.txt'}):
+                      print('release',a['id'],a['name'],sep='\t')
+          for line in open('/tmp/curto-artifacts.jsonl'):
+              a=json.loads(line)
+              if re.search(r'iso',a['name'],re.I) or (a['size_in_bytes']>100_000_000 and re.search(r'curto|amd64|installer|installation|image',a['name'],re.I)):
+                  print('artifact',a['id'],a['name'],sep='\t')
+          PY
+          while IFS=$'\t' read -r kind id name; do
+            echo "Deleting $kind $id $name"
+            if [[ "$kind" == release ]]; then
+              gh api -X DELETE "repos/$REPO/releases/assets/$id"
+            else
+              gh api -X DELETE "repos/$REPO/actions/artifacts/$id"
+            fi
+          done < /tmp/curto-remove.tsv
+          echo "Remaining release assets:"
+          gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[] | .tag_name as $tag | .assets[] | [$tag,.name,.size] | @tsv'
+          echo "Remaining Actions artifacts:"
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" --jq '.artifacts[] | [.id,.name,.size_in_bytes] | @tsv'
