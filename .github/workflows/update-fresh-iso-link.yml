@@ -1,0 +1,62 @@
+name: Update download link after fresh ISO publication
+on:
+  push:
+    paths:
+      - '.github/workflows/update-fresh-iso-link.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish-link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: '51662638580'
+      ATTEMPT: '3'
+    steps:
+      - name: Wait for the new ISO release and validate public parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            result=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT")
+            status=$(jq -r .status <<<"$result")
+            conclusion=$(jq -r .conclusion <<<"$result")
+            echo "Build: $status / $conclusion"
+            if [[ "$status" == completed ]]; then
+              [[ "$conclusion" == success ]] || exit 1
+              break
+            fi
+            sleep 20
+          done
+          [[ "$status" == completed && "$conclusion" == success ]]
+          tag="curto-0.5-$RUN_ID-$ATTEMPT"
+          gh release view "$tag" --repo "$REPO" --json assets,url > /tmp/release.json
+          base="https://github.com/$REPO/releases/download/$tag"
+          for n in 00 01 02; do
+            name="Curto-OS.iso.part$n"
+            jq -e --arg name "$name" '.assets[] | select(.name==$name and .size>0)' /tmp/release.json >/dev/null
+            curl -fsSL --range 0-0 --max-filesize 1 --retry 3 "$base/$name" -o /tmp/probe
+            test "$(wc -c </tmp/probe)" = 1
+          done
+          curl -fsSL --retry 3 "$base/SHA256SUMS" -o /tmp/SHA256SUMS
+          gh api "repos/$REPO/contents/README.md" > /tmp/readme.json
+          python3 - <<'PY'
+          import base64,json,os,re
+          d=json.load(open('/tmp/readme.json'))
+          s=base64.b64decode(d['content']).decode()
+          marker='Готовые установочные образы сейчас не публикуются.'
+          if marker not in s: raise SystemExit('README changed; refusing to overwrite')
+          release=json.load(open('/tmp/release.json'))
+          total=sum(a['size'] for a in release['assets'] if re.fullmatch(r'Curto-OS\.iso\.part\d+',a['name']))
+          digest=open('/tmp/SHA256SUMS').read().split()[0]
+          if not re.fullmatch(r'[0-9a-f]{64}',digest): raise SystemExit('Invalid checksum')
+          size=f'{total/1e9:.2f}'.replace('.',',')
+          heading='## [⬇ Скачать Curto-OS 0.5 — '+size+' ГБ]('+release['url']+')'
+          instructions='Публичный выпуск GitHub Releases. Скачайте три части ISO и объедините их в одном файле. Авторизация не нужна. Полный ZIP также сохранён в Artifacts сборки GitHub Actions.\n\n**macOS / Linux:**\n\n```bash\ncat Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02 > Curto-OS.iso\n```\n\n**Windows (cmd.exe):**\n\n```bat\ncopy /b Curto-OS.iso.part00+Curto-OS.iso.part01+Curto-OS.iso.part02 Curto-OS.iso\n```\n\nSHA256 ISO: `'+digest+'`.'
+          s=s.replace(marker,heading+'\n\n'+instructions,1)
+          json.dump({'message':'Publish freshly rebuilt Curto-OS download link','sha':d['sha'],'content':base64.b64encode(s.encode()).decode()},open('/tmp/update.json','w'))
+          PY
+          gh api -X PUT "repos/$REPO/contents/README.md" --input /tmp/update.json --jq '.commit.sha'
