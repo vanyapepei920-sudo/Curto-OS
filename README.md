@@ -1,4 +1,8 @@
 # Curto OS Liquid — 0.1 Preview
+[![Скачать Curto OS Liquid — ISO в ZIP, 5,34 ГБ](https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC%20CURTO%20OS%20%E2%86%93-5.34%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51817477344/artifacts/17861516511)
+
+**Curto Liquid 0.1 · ISO для x86-64 в ZIP-архиве.** Для скачивания войдите в GitHub; архив доступен до 25 марта 2027 г. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
 ## Install
