@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Settings
+Name[ru]=Настройки Curto
+Comment=Support, updates and accounts
+Comment[ru]=Поддержка, обновления и учётные записи
+Exec=curto-center
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;

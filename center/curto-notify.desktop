@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Curto update check
+Exec=curto-center --check-only
+Terminal=false
+NoDisplay=true
