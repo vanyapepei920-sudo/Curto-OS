@@ -5,4 +5,6 @@ Desktop sharing opens KDE Krfb. Only accept expected invitations and keep unatte
 
 Ubuntu package updates use Discover; unattended-upgrades is configured for periodic signed Ubuntu security updates. Curto-specific versions are detected from public GitHub releases and announced at login. A DEB package is provided for manual installation with user authorization. An independently signed APT repository is needed for unattended Curto-specific upgrades; it is not configured in this release.
 
-GitHub login is handled by the system GitHub CLI (which uses the system credential store when available). No token is embedded in the application or repository.
+GitHub login is handled through a GUI browser device authentication flow using the system GitHub CLI (which uses the system credential store when available). No token is embedded in the application or repository.
+
+Administrative requests use PolicyKit's local administrator authentication. A fixed root-owned helper permits only checking permission or refreshing APT package metadata; there is no general root shell and no global password. All user-facing functions are graphical.

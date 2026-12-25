@@ -24,6 +24,6 @@ done
 mkdir -p "$root/run"
 mount -t tmpfs -o size=32m tmpfs "$root/run"
 chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 update
-chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends kdialog xfce4 xfce4-terminal xfce4-power-manager network-manager-gnome plasma-discover plasma-discover-backend-flatpak flatpak python3-pyqt5 gh curl krfb konsole libnotify-bin systemsettings unattended-upgrades
+chroot "$root" env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends kdialog xfce4 xfce4-terminal xfce4-power-manager network-manager-gnome plasma-discover plasma-discover-backend-flatpak flatpak python3-pyqt5 gh curl krfb konsole libnotify-bin systemsettings unattended-upgrades pkexec policykit-1-gnome
 chroot "$root" apt-get clean
 test -f "$root/usr/share/xsessions/xfce.desktop"

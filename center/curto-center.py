@@ -8,7 +8,7 @@ from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,Q
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.2.0"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.2.1"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))
@@ -55,6 +55,9 @@ class Center(QWidget):
         self.stack=QStackedWidget();root.addWidget(self.stack,1)
         self.jobs={}
         self.release_url=None
+        self.github_user=None
+        self.login_process=None
+        self.device_code=None
         self.support=self.page("Поддержка Curto","Заявки и безопасные сеансы помощи.")
         self.issue_status=QLabel("Заполните заявку. Сообщение будет опубликовано в GitHub Issues.");self.issue_status.setWordWrap(True)
         self.topic=QLineEdit();self.topic.setPlaceholderText("Краткое название проблемы")
@@ -73,14 +76,19 @@ class Center(QWidget):
         self.release=QPushButton("Открыть новую версию");self.release.setEnabled(False);self.release.clicked.connect(lambda:openurl(self.release_url) if self.release_url else None);self.updates.addWidget(self.release)
         self.updates.addWidget(self.info("Обновления безопасности Ubuntu устанавливаются автоматически. Остальные пакеты, ядро, драйверы и приложения доступны через системные репозитории. Для обновлений самого Curto проверяются опубликованные версии; установка пакета требует подтверждения."))
         discover=QPushButton("Обновления Ubuntu и приложений");discover.clicked.connect(lambda:self.launch(["plasma-discover","--mode","Update"]));self.updates.addWidget(discover)
+        refresh=QPushButton("Обновить список системных пакетов");refresh.clicked.connect(lambda:self.admin_task("refresh"));self.updates.addWidget(refresh)
         self.updates.addStretch()
         self.accounts=self.page("Учётные записи","Локальный пользователь и GitHub.")
         self.account_status=self.info("GitHub: статус не проверен.")
         self.accounts.addWidget(self.account_status)
-        self.login=QPushButton("Привязать GitHub");self.login.clicked.connect(lambda:self.launch(["konsole","-e","gh","auth","login","--hostname","github.com","--web","--git-protocol","https"]));self.accounts.addWidget(self.login)
+        self.login=QPushButton("Привязать GitHub");self.login.clicked.connect(self.login_gui);self.accounts.addWidget(self.login)
+        self.login_info=self.info("Вход выполняется в браузере, без команд в терминале.")
+        self.accounts.addWidget(self.login_info)
+        self.cancel_login=QPushButton("Отменить вход");self.cancel_login.setEnabled(False);self.cancel_login.clicked.connect(self.stop_login);self.accounts.addWidget(self.cancel_login)
         self.refresh=QPushButton("Проверить привязку");self.refresh.clicked.connect(self.check_account);self.accounts.addWidget(self.refresh)
         logout=QPushButton("Отвязать GitHub");logout.clicked.connect(self.logout);self.accounts.addWidget(logout)
         local=QPushButton("Локальная учётная запись");local.clicked.connect(lambda:self.launch([shutil.which("systemsettings5") or "systemsettings","kcm_users"]));self.accounts.addWidget(local)
+        admin=QPushButton("Запросить права администратора");admin.clicked.connect(lambda:self.admin_task("check"));self.accounts.addWidget(admin)
         self.accounts.addWidget(self.info("Авторизация GitHub выполняется через GitHub CLI. Приложение Curto не запрашивает и не сохраняет пароль GitHub. Административные действия подтверждаются системным паролем владельца."))
         self.accounts.addStretch()
         nav.currentRowChanged.connect(self.stack.setCurrentIndex);nav.setCurrentRow(0)
@@ -107,11 +115,61 @@ class Center(QWidget):
     def check_account(self):
         self.refresh.setEnabled(False)
         def done(code,out):
-            self.refresh.setEnabled(True);self.account_status.setText("GitHub: "+out if code==0 and re.fullmatch(r"[A-Za-z0-9-]+",out) else "GitHub: не привязан. Войдите через кнопку выше.")
+            self.refresh.setEnabled(True)
+            self.github_user=out if code==0 and re.fullmatch(r"[A-Za-z0-9-]+",out) else None
+            self.account_status.setText("GitHub: "+self.github_user if self.github_user else "GitHub: не привязан. Войдите через кнопку выше.")
         self.run("account",["gh","api","--hostname","github.com","user","--jq",".login"],done)
     def logout(self):
-        if QMessageBox.question(self,"Отвязать GitHub","Выйти из GitHub CLI на этом компьютере?")==QMessageBox.Yes:
-            self.launch(["konsole","-e","gh","auth","logout","--hostname","github.com"])
+        if not self.github_user:
+            self.check_account();return
+        if QMessageBox.question(self,"Отвязать GitHub","Выйти из GitHub на этом компьютере?")==QMessageBox.Yes:
+            def done(code,out):
+                self.login_info.setText("Аккаунт отвязан." if code==0 else "Не удалось отвязать аккаунт. Проверьте подключение.")
+                self.check_account()
+            self.run("logout",["gh","auth","logout","--hostname","github.com","--user",self.github_user],done)
+    def login_gui(self):
+        if self.login_process is not None:return
+        self.login.setEnabled(False);self.cancel_login.setEnabled(True)
+        self.login_info.setText("Подготавливаем вход через GitHub…")
+        self.device_code=None;self.login_buffer=""
+        p=QProcess(self);self.login_process=p
+        p.setProcessChannelMode(QProcess.MergedChannels)
+        env=QProcessEnvironment.systemEnvironment();env.remove("GH_PROMPT_DISABLED")
+        p.setProcessEnvironment(env)
+        def output():
+            self.login_buffer=(self.login_buffer+bytes(p.readAllStandardOutput()).decode("utf-8","replace"))[-2048:]
+            m=re.search(r"\b[A-Z0-9]{4}-[A-Z0-9]{4}\b",self.login_buffer)
+            if m and not self.device_code:
+                self.device_code=m.group(0)
+                QApplication.clipboard().setText(self.device_code)
+                self.login_info.setText("Код входа скопирован: "+self.device_code+". Вставьте его на странице GitHub и подтвердите доступ.")
+                openurl("https://github.com/login/device")
+            if "Press Enter" in self.login_buffer and not getattr(p,"curto_enter",False):
+                p.curto_enter=True;p.write(b"\n")
+        def done(code,status):
+            if self.login_process is not p:return
+            output();self.login_process=None;p.deleteLater()
+            self.login.setEnabled(True);self.cancel_login.setEnabled(False)
+            if self.device_code and QApplication.clipboard().text()==self.device_code:QApplication.clipboard().clear()
+            self.device_code=None;self.login_buffer=""
+            self.login_info.setText("Вход завершён." if code==0 else "Вход отменён или не удался. Попробуйте ещё раз. Заявки также можно отправлять через браузер.")
+            self.check_account()
+        p.readyReadStandardOutput.connect(output)
+        p.finished.connect(done)
+        p.errorOccurred.connect(lambda error:done(127,0) if error==QProcess.FailedToStart else None)
+        p.start("gh",["auth","login","--hostname","github.com","--web","--git-protocol","https"])
+    def stop_login(self):
+        if self.login_process:self.login_process.kill()
+    def admin_task(self,action):
+        if action not in ("check","refresh"):return
+        if "admin" in self.jobs:return
+        if action=="refresh":self.update_status.setText("Ожидаем подтверждение администратора и обновляем список пакетов…")
+        def done(code,out):
+            if action=="refresh":
+                self.update_status.setText("Список системных пакетов обновлён." if code==0 else "Обновление не завершено. Проверьте сеть и повторите.")
+            else:
+                QMessageBox.information(self,"Административные права","Пароль принят. Права подтверждены только для этой операции." if code==0 else "Действие отменено или пароль не принят.")
+        self.run("admin",["pkexec","/usr/libexec/curto-admin",action],done)
     def send_issue(self):
         topic=self.topic.text().strip();desc=self.description.toPlainText().strip()
         if not topic or not desc:QMessageBox.warning(self,"Заявка","Введите название и описание.");return

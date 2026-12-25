@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Curto OS</vendor>
+  <action id="org.curto.admin">
+    <description>Authorize a Curto administrative task</description>
+    <description xml:lang="ru">Подтвердить административное действие Curto</description>
+    <message>Enter the local administrator password to continue.</message>
+    <message xml:lang="ru">Введите пароль локального администратора для продолжения.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/curto-admin</annotate>
+  </action>
+</policyconfig>

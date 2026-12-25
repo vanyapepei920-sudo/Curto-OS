@@ -1,9 +1,11 @@
 #!/bin/bash
 set -euo pipefail
-version=0.2.0
+version=0.2.1
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 install -Dm755 center/curto-center.py "$root/usr/bin/curto-center"
+install -Dm755 center/curto-admin.sh "$root/usr/libexec/curto-admin"
+install -Dm644 center/org.curto.admin.policy "$root/usr/share/polkit-1/actions/org.curto.admin.policy"
 install -Dm644 center/curto-center.desktop "$root/usr/share/applications/curto-center.desktop"
 install -Dm644 center/curto-notify.desktop "$root/etc/xdg/autostart/curto-notify.desktop"
 install -d "$root/usr/share/curto-center" "$root/DEBIAN"
@@ -13,9 +15,9 @@ Package: curto-center
 Version: $version
 Architecture: all
 Maintainer: Curto OS project
-Depends: python3, python3-pyqt5, gh, curl, krfb, konsole, plasma-discover, libnotify-bin, systemsettings
+Depends: python3, python3-pyqt5, gh, curl, krfb, konsole, plasma-discover, libnotify-bin, systemsettings, pkexec
 Section: admin
 Priority: optional
 Description: Curto OS help, updates and account center
 EOF
-dpkg-deb --build --root-owner-group "$root" "curto-center_0.2.0_all.deb"
+dpkg-deb --build --root-owner-group "$root" "curto-center_0.2.1_all.deb"
