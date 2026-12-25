@@ -37,7 +37,7 @@ jobs:
           path: |
             Curto-Liquid-amd64.iso
             SHA256SUMS
-            curto-center_0.2.1_all.deb
+            curto-center_0.2.2_all.deb
             CURTO-DEB.sha256
           compression-level: 0
           if-no-files-found: error
@@ -52,4 +52,4 @@ jobs:
           set -euo pipefail
           split -b 1800M -d Curto-Liquid-amd64.iso Curto-Liquid-amd64.iso.part
           sha256sum Curto-Liquid-amd64.iso.part* > PARTS.sha256
-          gh release create "liquid-0.2.1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Curto Liquid 0.2.1 Preview" --notes "Complete ISO in Actions. Concatenate release parts in numeric order and verify SHA256SUMS. Manual install test pending." Curto-Liquid-amd64.iso.part* SHA256SUMS PARTS.sha256 curto-center_0.2.1_all.deb CURTO-DEB.sha256
+          gh release create "liquid-0.2.2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Curto Liquid 0.2.2 Preview" --notes "Complete ISO in Actions. Concatenate release parts in numeric order and verify SHA256SUMS. Manual install test pending." Curto-Liquid-amd64.iso.part* SHA256SUMS PARTS.sha256 curto-center_0.2.2_all.deb CURTO-DEB.sha256

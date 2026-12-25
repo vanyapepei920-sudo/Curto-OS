@@ -2,13 +2,13 @@
 import sys, os, re, json, shutil, subprocess
 from pathlib import Path
 from urllib.parse import urlencode
-from PyQt5.QtCore import Qt, QProcess, QProcessEnvironment, QUrl, QTimer
+from PyQt5.QtCore import Qt, QProcess, QProcessEnvironment, QUrl, QTimer, QSettings
 from PyQt5.QtGui import QDesktopServices
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,QTextEdit,QComboBox,QVBoxLayout,QHBoxLayout,QListWidget,QStackedWidget,QMessageBox,QFrame,QCheckBox)
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.2.1"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.2.2"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))
@@ -50,7 +50,7 @@ class Center(QWidget):
         """)
         root=QHBoxLayout(self);root.setContentsMargins(22,22,22,22);root.setSpacing(18)
         nav=QListWidget();nav.setFixedWidth(205)
-        nav.addItems(["Поддержка","Обновления","Учётные записи"])
+        nav.addItems(["Поддержка","Обновления","Учётные записи","Чат заявок"]);self.nav=nav
         root.addWidget(nav)
         self.stack=QStackedWidget();root.addWidget(self.stack,1)
         self.jobs={}
@@ -58,6 +58,8 @@ class Center(QWidget):
         self.github_user=None
         self.login_process=None
         self.device_code=None
+        self.operator=False
+        self.prefs=QSettings('CurtoOS','CurtoCenter')
         self.support=self.page("Поддержка Curto","Заявки и безопасные сеансы помощи.")
         self.issue_status=QLabel("Заполните заявку. Сообщение будет опубликовано в GitHub Issues.");self.issue_status.setWordWrap(True)
         self.topic=QLineEdit();self.topic.setPlaceholderText("Краткое название проблемы")
@@ -91,6 +93,27 @@ class Center(QWidget):
         admin=QPushButton("Запросить права администратора");admin.clicked.connect(lambda:self.admin_task("check"));self.accounts.addWidget(admin)
         self.accounts.addWidget(self.info("Авторизация GitHub выполняется через GitHub CLI. Приложение Curto не запрашивает и не сохраняет пароль GitHub. Административные действия подтверждаются системным паролем владельца."))
         self.accounts.addStretch()
+        self.chat=self.page("Чат поддержки","Сообщения сохраняются в публичной заявке GitHub. Не отправляйте пароли или коды подключения.")
+        ticketrow=QHBoxLayout()
+        self.ticket=QLineEdit();self.ticket.setPlaceholderText("Номер заявки");self.ticket.setText(str(self.prefs.value("ticket","")))
+        self.ticket.setMaximumWidth(180);ticketrow.addWidget(self.ticket)
+        reloadchat=QPushButton("Открыть / обновить");reloadchat.clicked.connect(self.refresh_chat);ticketrow.addWidget(reloadchat);self.chat.addLayout(ticketrow)
+        self.operator_panel=QWidget();op=QHBoxLayout(self.operator_panel);op.setContentsMargins(0,0,0,0)
+        self.queue=QComboBox();self.queue.addItem("Открытые заявки оператора",None);op.addWidget(self.queue,1)
+        listbutton=QPushButton("Обновить список");listbutton.clicked.connect(self.load_queue);op.addWidget(listbutton)
+        self.queue.activated.connect(self.select_ticket);self.chat.addWidget(self.operator_panel);self.operator_panel.hide()
+        self.chat_head=self.info("Откройте заявку по номеру или создайте новую.");self.chat.addWidget(self.chat_head)
+        self.messages=QTextEdit();self.messages.setReadOnly(True);self.messages.setPlaceholderText("Здесь появится переписка.");self.chat.addWidget(self.messages,1)
+        compose=QHBoxLayout();self.reply=QLineEdit();self.reply.setPlaceholderText("Написать сообщение…");self.reply.returnPressed.connect(self.post_chat);compose.addWidget(self.reply,1)
+        self.reply_btn=QPushButton("Отправить");self.reply_btn.clicked.connect(self.post_chat);compose.addWidget(self.reply_btn);self.chat.addLayout(compose)
+        remote_row=QHBoxLayout()
+        share=QPushButton("Поделиться экраном");share.clicked.connect(self.remote);remote_row.addWidget(share)
+        self.ask_remote=QPushButton("Запросить подключение");self.ask_remote.clicked.connect(self.request_remote);remote_row.addWidget(self.ask_remote);self.ask_remote.hide()
+        self.client_remote=QPushButton("Подключиться (KRDC)");self.client_remote.clicked.connect(self.connect_remote);remote_row.addWidget(self.client_remote);self.client_remote.hide()
+        self.chat.addLayout(remote_row)
+        self.chat_status=self.info("Для отправки и получения сообщений привяжите GitHub в настройках.");self.chat.addWidget(self.chat_status)
+        self.chat_timer=QTimer(self);self.chat_timer.setInterval(25000);self.chat_timer.timeout.connect(self.poll_chat);self.chat_timer.start()
+        self.ticket.returnPressed.connect(self.refresh_chat)
         nav.currentRowChanged.connect(self.stack.setCurrentIndex);nav.setCurrentRow(0)
     def info(self,text):
         l=QLabel(text);l.setWordWrap(True);return l
@@ -118,6 +141,7 @@ class Center(QWidget):
             self.refresh.setEnabled(True)
             self.github_user=out if code==0 and re.fullmatch(r"[A-Za-z0-9-]+",out) else None
             self.account_status.setText("GitHub: "+self.github_user if self.github_user else "GitHub: не привязан. Войдите через кнопку выше.")
+            self.check_operator()
         self.run("account",["gh","api","--hostname","github.com","user","--jq",".login"],done)
     def logout(self):
         if not self.github_user:
@@ -170,6 +194,84 @@ class Center(QWidget):
             else:
                 QMessageBox.information(self,"Административные права","Пароль принят. Права подтверждены только для этой операции." if code==0 else "Действие отменено или пароль не принят.")
         self.run("admin",["pkexec","/usr/libexec/curto-admin",action],done)
+    def check_operator(self):
+        def set_role(value):
+            self.operator=value
+            self.operator_panel.setVisible(value);self.ask_remote.setVisible(value);self.client_remote.setVisible(value)
+            if value:self.load_queue()
+        if not self.github_user:set_role(False);return
+        self.run("role",["gh","api","repos/"+REPO,"--jq",".permissions.push // false"],lambda code,out:set_role(code==0 and out=="true"))
+    def load_queue(self):
+        if not self.operator:return
+        def done(code,out):
+            if code!=0:self.chat_status.setText("Не удалось загрузить список заявок.");return
+            try:
+                items=json.loads(out);self.queue.clear();self.queue.addItem("Выберите заявку оператора",None)
+                for item in items:
+                    if item.get("title","").startswith("[Support]"):
+                        self.queue.addItem("#"+str(item["number"])+" • "+item["title"][:90],str(item["number"]))
+                self.chat_status.setText("Открытых заявок: "+str(self.queue.count()-1))
+            except (ValueError,TypeError,KeyError):self.chat_status.setText("Ошибка чтения списка.")
+        self.run("queue",["gh","issue","list","--repo",REPO,"--state","open","--limit","100","--json","number,title,updatedAt"],done)
+    def select_ticket(self,index):
+        value=self.queue.itemData(index)
+        if value:self.ticket.setText(value);self.refresh_chat()
+    def ticket_number(self):
+        n=self.ticket.text().strip()
+        return n if n.isdigit() and 0<int(n)<1000000000 else None
+    def poll_chat(self):
+        if self.stack.currentIndex()==3 and self.ticket_number() and self.github_user:self.refresh_chat()
+    def refresh_chat(self):
+        n=self.ticket_number()
+        if not n:self.chat_status.setText("Введите номер существующей заявки.");return
+        if not self.github_user:self.chat_status.setText("Привяжите GitHub в разделе учётных записей.");return
+        if "chat" in self.jobs:return
+        self.prefs.setValue("ticket",n)
+        self.chat_status.setText("Загружаем переписку…")
+        def done(code,out):
+            if self.ticket_number()!=n:return
+            if code!=0:self.chat_status.setText("Не удалось загрузить заявку. Проверьте номер и интернет.");return
+            try:
+                d=json.loads(out)
+                if not d.get("title","").startswith("[Support]"):
+                    self.chat_head.setText("Это не заявка Curto Support.");self.messages.clear();self.chat_status.setText("Откройте заявку поддержки.");return
+                author=(d.get("author") or {}).get("login","GitHub")
+                self.chat_head.setText("#"+n+" • "+d["title"]+" • "+d.get("state",""))
+                chunks=[author+" · заявка\n"+str(d.get("body",""))]
+                for c in d.get("comments",[])[-50:]:
+                    a=(c.get("author") or {}).get("login","GitHub")
+                    chunks.append(a+" · "+str(c.get("createdAt",""))+"\n"+str(c.get("body","")))
+                value="\n\n".join(chunks)
+                if self.messages.toPlainText()!=value:
+                    self.messages.setPlainText(value);bar=self.messages.verticalScrollBar();bar.setValue(bar.maximum())
+                self.chat_status.setText("Переписка обновлена. Автопроверка каждые 25 секунд.")
+            except (ValueError,TypeError,KeyError):self.chat_status.setText("Не удалось прочитать переписку.")
+        self.run("chat",["gh","issue","view",n,"--repo",REPO,"--json","title,body,comments,author,state"],done)
+    def post_chat(self):
+        msg=self.reply.text().strip()
+        if not msg:return
+        self.send_chat(msg,clear=True)
+    def send_chat(self,msg,clear=False):
+        n=self.ticket_number()
+        if not n or not self.github_user:self.chat_status.setText("Откройте заявку и привяжите GitHub.");return
+        if len(msg)>4000:self.chat_status.setText("Сообщение должно содержать не более 4000 символов.");return
+        if "post_chat" in self.jobs:return
+        if QMessageBox.question(self,"Публичное сообщение","Отправить сообщение в публичную заявку GitHub? Не публикуйте пароли, адреса подключения и коды.")!=QMessageBox.Yes:return
+        self.reply_btn.setEnabled(False);self.chat_status.setText("Отправляем сообщение…")
+        def done(code,out):
+            self.reply_btn.setEnabled(True)
+            if code==0:
+                if clear and self.reply.text().strip()==msg:self.reply.clear()
+                self.chat_status.setText("Сообщение отправлено.");self.refresh_chat()
+            else:self.chat_status.setText("Не удалось подтвердить отправку. Обновите чат перед повторной попыткой.")
+        self.run("post_chat",["gh","issue","comment",n,"--repo",REPO,"--body",msg],done)
+    def request_remote(self):
+        if not self.operator:return
+        self.send_chat("Оператор предлагает сеанс удалённой помощи. Если вы согласны, откройте «Поделиться экраном» и передайте приглашение специалисту по закрытому каналу. Не публикуйте пароль или адрес в этой заявке.")
+    def connect_remote(self):
+        if not self.operator:return
+        QMessageBox.information(self,"Подключение","Попросите пользователя включить общий доступ и передать приглашение по доверенному закрытому каналу. Для соединения требуется доступная сеть или VPN. Административные действия подтверждает владелец.")
+        self.launch(["krdc"])
     def send_issue(self):
         topic=self.topic.text().strip();desc=self.description.toPlainText().strip()
         if not topic or not desc:QMessageBox.warning(self,"Заявка","Введите название и описание.");return
@@ -186,7 +288,9 @@ class Center(QWidget):
             def posted(code,out):
                 self.send.setEnabled(True)
                 if code==0 and out.startswith(BASE+"/issues/"):
-                    self.issue_status.setText("Заявка отправлена: "+out);openurl(out)
+                    self.issue_status.setText("Заявка отправлена: "+out)
+                    no=out.rsplit("/",1)[-1]
+                    if no.isdigit():self.ticket.setText(no);self.nav.setCurrentRow(3);self.refresh_chat()
                 else:self.issue_status.setText("Не удалось подтвердить отправку. Проверьте Issues перед повтором, чтобы не создать дубликат.")
             self.run("send",["gh","issue","create","--repo",REPO,"--title",title,"--body",body],posted)
         self.run("auth",["gh","auth","status","--hostname","github.com"],auth)
@@ -210,7 +314,7 @@ class Center(QWidget):
 def main():
     app=QApplication(sys.argv)
     if "--self-test" in sys.argv:
-        w=Center();assert w.stack.count()==3
+        w=Center();assert w.stack.count()==4
         assert version("liquid-0.2.1-123-1")== (0,2,1)
         assert version("curto-0.5")==None
         print("CURTO_CENTER_OK");return 0

@@ -8,3 +8,5 @@ Ubuntu package updates use Discover; unattended-upgrades is configured for perio
 GitHub login is handled through a GUI browser device authentication flow using the system GitHub CLI (which uses the system credential store when available). No token is embedded in the application or repository.
 
 Administrative requests use PolicyKit's local administrator authentication. A fixed root-owned helper permits only checking permission or refreshing APT package metadata; there is no general root shell and no global password. All user-facing functions are graphical.
+
+The ticket chat fetches and posts GitHub issue comments using the authorized account. Repository write access unlocks the operator queue and client controls. Chat is public, not a private relay. KRFB hosts the session and KRDC connects on a reachable network; share credentials through a separate trusted channel. No remote elevation is granted automatically.

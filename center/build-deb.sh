@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-version=0.2.1
+version=0.2.2
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 install -Dm755 center/curto-center.py "$root/usr/bin/curto-center"
@@ -15,9 +15,9 @@ Package: curto-center
 Version: $version
 Architecture: all
 Maintainer: Curto OS project
-Depends: python3, python3-pyqt5, gh, curl, krfb, konsole, plasma-discover, libnotify-bin, systemsettings, pkexec
+Depends: python3, python3-pyqt5, gh, curl, krfb, krdc, konsole, plasma-discover, libnotify-bin, systemsettings, pkexec
 Section: admin
 Priority: optional
 Description: Curto OS help, updates and account center
 EOF
-dpkg-deb --build --root-owner-group "$root" "curto-center_0.2.1_all.deb"
+dpkg-deb --build --root-owner-group "$root" "curto-center_0.2.2_all.deb"
