@@ -1,6 +1,22 @@
 # Curto-OS
 
-Готовые установочные образы сейчас не публикуются.
+## [⬇ Скачать Curto-OS 0.5 — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-3)
+
+Публичный выпуск GitHub Releases. Скачайте три части ISO и объедините их в одном файле. Авторизация не нужна. Полный ZIP также сохранён в Artifacts сборки GitHub Actions.
+
+**macOS / Linux:**
+
+```bash
+cat Curto-OS.iso.part00 Curto-OS.iso.part01 Curto-OS.iso.part02 > Curto-OS.iso
+```
+
+**Windows (cmd.exe):**
+
+```bat
+copy /b Curto-OS.iso.part00+Curto-OS.iso.part01+Curto-OS.iso.part02 Curto-OS.iso
+```
+
+SHA256 ISO: `2ef8592f405842843fd91b238df718cbb2d91950af2db4296cd5d43f5c3f82be`.
 
 ## Curto-OS Lite
 
