@@ -1,6 +1,8 @@
 # Curto OS Liquid — 0.1 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
+>
+> **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
 [![Скачать Curto OS Liquid — ISO в ZIP, 5,34 ГБ](https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC%20CURTO%20OS%20%E2%86%93-5.34%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51817477344/artifacts/17861516511)
 
