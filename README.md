@@ -2,9 +2,11 @@
 
 Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
 
-## [⬇ Скачать Curto-OS 0.5 — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-1)
+## [⬇ Скачать Curto-OS 0.5 в ZIP — 5,37 ГБ](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51728963659)
 
-Откроется общедоступный выпуск GitHub Releases. В нём три части полного ISO и загрузчик для macOS с возобновлением передачи. Размер образа — 5,37 ГБ. Регистрация для Releases не требуется. Целый ISO также доступен через Actions → Curto-OS direct ISO download → Artifacts после входа в GitHub.
+Откроется обычная страница GitHub Actions. Войдите в GitHub и в разделе **Artifacts** нажмите **Curto-OS-0.5-amd64-full-ISO**. Внутри ZIP — полный установочный ISO, не загрузчик. Архив доступен до 25.03.2027. GitHub сам перенаправляет запрос на хранилище при скачивании; временный адрес хранилища в README не используется.
+
+[Постоянный публичный выпуск (три части ISO, без регистрации)](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/curto-0.5-51662638580-1).
 
 [Инструкция по установке](curto-os/README.md).
 
