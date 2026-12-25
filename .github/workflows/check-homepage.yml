@@ -1,0 +1,30 @@
+name: Check repository homepage
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-homepage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check public homepage, release page and download
+        run: |
+          set -euo pipefail
+          base=https://github.com/vanyapepei920-sudo/Curto-OS
+          check() {
+            local url="$1"
+            local code
+            code=$(curl -LsS --retry 3 --retry-delay 3 --connect-timeout 15 --max-time 40 -o /tmp/curto-page -w '%{http_code}' "$url")
+            echo "$url HTTP $code"
+            test "$code" = 200
+          }
+          check "$base"
+          grep -q 'Curto-OS' /tmp/curto-page
+          check "$base/tree/main"
+          check "$base/releases/tag/curto-0.5-51662638580-1"
+          check "$base/releases/download/curto-0.5-51662638580-1/Curto-OS-Downloader-macOS.zip"
+          unzip -t /tmp/curto-page
