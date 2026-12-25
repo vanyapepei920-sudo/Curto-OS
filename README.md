@@ -10,13 +10,13 @@ Linux-дистрибутив на базе Ubuntu 24.04.5 LTS (Kubuntu), amd64.
 
 ### Если браузер показывает белый экран (macOS)
 
-Откройте Терминал на Mac и выполните одну команду. Она скачивает проверенный скрипт из этого репозитория, получает публичные части через Releases, собирает ISO и проверяет SHA256. На выходе будет настоящий файл ISO в папке Downloads, без распаковки архива. Нужно около 8 ГБ свободного места.
+Откройте Терминал на Mac и выполните одну команду. Она скачивает проверенный скрипт из этого репозитория, получает публичные части через Releases, собирает ISO и проверяет SHA256. На выходе будет настоящий файл ISO в папке Downloads, без распаковки архива. Нужно около 11 ГБ свободного места. При прерывании сети повторите ту же команду, скачивание возобновится с сохранённых частей.
 
 ```bash
-tmp=$(mktemp -d) && curl -fL --retry 3 'https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/aa76c7bcd38eaa4034447f134ba9e8fe62655e34/Download-Curto-OS.command' -o "$tmp/Download-Curto-OS.command" && bash "$tmp/Download-Curto-OS.command"
+tmp=$(mktemp -d) && curl -fL --retry 3 'https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/ba66b0a3c8b56988f0c811503c279bae3afc9e46/Download-Curto-OS.command' -o "$tmp/Download-Curto-OS.command" && bash "$tmp/Download-Curto-OS.command"
 ```
 
-[Проверка полной передачи ISO (5,37 ГБ) и контрольной суммы](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51731234189).
+[Проверка возобновления и контрольной суммы всего ISO](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51731771284).
 
 
 ## Curto-OS Lite
