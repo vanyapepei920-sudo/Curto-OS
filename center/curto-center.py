@@ -8,7 +8,7 @@ from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,Q
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.2.2"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.3.0"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))

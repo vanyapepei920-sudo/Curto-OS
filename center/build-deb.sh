@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-version=0.2.2
+version=0.3.0
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 install -Dm755 center/curto-center.py "$root/usr/bin/curto-center"
@@ -20,4 +20,4 @@ Section: admin
 Priority: optional
 Description: Curto OS help, updates and account center
 EOF
-dpkg-deb --build --root-owner-group "$root" "curto-center_0.2.2_all.deb"
+dpkg-deb --build --root-owner-group "$root" "curto-center_0.3.0_all.deb"

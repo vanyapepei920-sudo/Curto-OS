@@ -10,7 +10,15 @@
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto Settings — 0.2.2
+## Curto Setup — 0.3.0 (next build)
+
+- Custom dark, cyan-accented gaming setup, with original Curto icons and visuals.
+- Graphical network and desktop selection. The disk, locale and account stages use the existing mature installation engine, rebranded to Curto OS.
+- GameMode, MangoHud and Mesa Vulkan drivers included.
+
+The current download still points to 0.2.2 until the new ISO passes the build and boot checks.
+
+## Curto Settings — 0.3.0
 
 - Support requests to public GitHub Issues, with an explicit confirmation screen.
 - In-app ticket chat with automatic refresh, and an operator view for accounts with repository write access. Request remote help and open KDE's client/server from the same app; the computer owner confirms access.
@@ -19,7 +27,7 @@ Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired 
 - Graphical administrator authentication via PolicyKit using the local administrator password.
 - Automatic Ubuntu security updates, package updates through Discover and Curto release notifications. Curto-specific DEB updates require user approval.
 
-Existing Curto installations can install the new center DEB from the 0.2.2 release using their package manager after verifying CURTO-DEB.sha256.
+Existing Curto installations can install the new center DEB from the 0.3.0 release using their package manager after verifying CURTO-DEB.sha256.
 
 ## Install
 Download **Curto-Liquid-amd64** from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions) or numbered ISO parts from [Releases](https://github.com/vanyapepei920-sudo/Curto-OS/releases). Verify SHA256SUMS; concatenate the parts in numerical order if needed. Write the image to a USB drive (erases that USB drive). Boot and launch Install Curto OS.

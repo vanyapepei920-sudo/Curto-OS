@@ -1,0 +1,35 @@
+componentName: curto
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 960px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: "Curto OS"
+  shortProductName: "Curto"
+  version: "0.3.0"
+  shortVersion: "0.3"
+  versionedName: "Curto OS Liquid 0.3"
+  shortVersionedName: "Curto Liquid 0.3"
+  bootloaderEntryName: "Curto OS"
+  productUrl: "https://github.com/vanyapepei920-sudo/Curto-OS"
+  supportUrl: "https://github.com/vanyapepei920-sudo/Curto-OS/issues"
+  knownIssuesUrl: "https://github.com/vanyapepei920-sudo/Curto-OS/issues"
+  releaseNotesUrl: "https://github.com/vanyapepei920-sudo/Curto-OS/releases"
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+style:
+  sidebarBackground: "#151B30"
+  sidebarText: "#B7CAE8"
+  sidebarTextSelect: "#0B172C"
+  sidebarTextHighlight: "#65D9EE"
+  SidebarBackground: "#151B30"
+  SidebarText: "#B7CAE8"
+  SidebarTextCurrent: "#0B172C"
+  SidebarBackgroundCurrent: "#65D9EE"
+slideshow: "show.qml"
+slideshowAPI: 2

@@ -1,0 +1,20 @@
+/* Curto original installer styling. Keep Qt's native controls and partition logic. */
+QWidget { color: #E7F0FF; background-color: #11182B; font-size: 13px; }
+QMainWindow, QDialog { background: #0B0E1C; }
+#sidebarApp { background: #151B30; color: #B7CAE8; }
+QLabel { background: transparent; color: #E7F0FF; }
+QGroupBox { border: 1px solid #3A4B70; border-radius: 9px; margin-top: 12px; padding: 10px 7px 7px; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #A0E9FF; }
+QPushButton { background: #233750; color: #ECF7FF; border: 1px solid #5577A1; border-radius: 8px; padding: 8px 13px; min-height: 18px; }
+QPushButton:hover { background: #34567B; }
+QPushButton:default { background: #65D9EE; color: #082037; border: 1px solid #B0F6FF; font-weight: bold; }
+QPushButton:disabled { background: #1D293F; color: #7E92B0; border-color: #35435B; }
+QLineEdit, QComboBox, QSpinBox, QDateEdit, QTextEdit, QPlainTextEdit { background: #0B1529; color: #F1F7FF; border: 1px solid #4A638A; border-radius: 7px; padding: 5px; selection-background-color: #436D9A; selection-color: white; }
+QComboBox QAbstractItemView { background: #162642; color: #E7F0FF; selection-background-color: #436D9A; }
+QAbstractItemView { background: #111F36; alternate-background-color: #1B2A46; color: #E7F0FF; selection-background-color: #2F597C; selection-color: #FFFFFF; }
+QHeaderView::section { background: #223551; color: #E7F0FF; border: 0; border-bottom: 1px solid #456183; padding: 6px; }
+QProgressBar { background: #202D46; border: 1px solid #4D7194; border-radius: 7px; color: #F0FAFF; text-align: center; min-height: 18px; }
+QProgressBar::chunk { background: #4093B2; border-radius: 6px; }
+QTabBar::tab { background: #182841; color: #C4D7F2; padding: 7px 12px; }
+QTabBar::tab:selected { background: #305579; color: #FFFFFF; }
+QToolTip { color: #FFFFFF; background: #243650; border: 1px solid #789DBB; }

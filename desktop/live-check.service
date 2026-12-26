@@ -4,6 +4,6 @@ After=local-fs.target
 ConditionPathExists=/cdrom/casper/filesystem.squashfs
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'test -x /usr/bin/calamares.curto-real && test -x /usr/local/sbin/curto-configure && test -f /usr/share/xsessions/xfce.desktop && bash -n /usr/bin/calamares && bash -n /usr/local/sbin/curto-configure && echo CURTO_LIQUID_LIVE_OK > /dev/ttyS0'
+ExecStart=/bin/sh -c 'test -x /usr/bin/calamares.curto-real && test -x /usr/local/sbin/curto-configure && test -f /usr/share/xsessions/xfce.desktop && bash -n /usr/bin/calamares && bash -n /usr/local/sbin/curto-configure && test -x /usr/local/bin/curto-installer && grep -qx "branding: curto" /etc/calamares/settings.conf && test -f /usr/share/calamares/branding/curto/branding.desc && echo CURTO_LIQUID_LIVE_OK > /dev/ttyS0'
 [Install]
 WantedBy=multi-user.target
