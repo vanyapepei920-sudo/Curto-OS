@@ -1,22 +1,20 @@
-# Curto OS Liquid — 0.2.2 Preview
+# Curto OS Liquid — 0.3.0 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid 0.2.2 — ISO в ZIP, 5.35 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.35%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51839974173/artifacts/17869333911)
+[![Скачать Curto OS Liquid 0.3.0 — ISO в ZIP, 5.35 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.35%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/51913417058/artifacts/17897973560)
 
-**Curto Liquid 0.2.2 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-25. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.3.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-26. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto Setup — 0.3.0 (next build)
+## Curto Setup — 0.3.0
 
 - Custom dark, cyan-accented gaming setup, with original Curto icons and visuals.
 - Graphical network and desktop selection. The disk, locale and account stages use the existing mature installation engine, rebranded to Curto OS.
 - GameMode, MangoHud and Mesa Vulkan drivers included.
-
-The current download still points to 0.2.2 until the new ISO passes the build and boot checks.
 
 ## Curto Settings — 0.3.0
 
