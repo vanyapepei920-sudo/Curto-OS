@@ -1,22 +1,20 @@
-# Curto OS Liquid — 0.4.0 Preview
+# Curto OS Liquid — 0.5.0 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid 0.4.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52274364790/artifacts/18040753118)
+[![Скачать Curto OS Liquid 0.5.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52349767867/artifacts/18072897865)
 
-**Curto Liquid 0.4.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.5.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto Tools & CLI — 0.5.0 (next build)
+## Curto Tools & CLI — 0.5.0
 
 - Resource dashboard, power profiles, GameMode/MangoHud launcher and local diagnostics.
 - Native `curto` command suite, shortcuts and Bash completion. See [command reference](tools/README.md).
 - Normal Linux tools remain available. Package operations use existing administrator authentication.
-
-The current download still points to 0.4.0 until the new ISO passes the build and boot checks.
 
 ## Curto Store — 0.4.0
 
