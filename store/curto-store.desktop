@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Store
+Name[ru]=Магазин Curto
+Comment=Discover, install and update applications
+Comment[ru]=Поиск, установка и обновление приложений
+Exec=curto-store
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;

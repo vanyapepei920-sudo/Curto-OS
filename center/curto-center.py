@@ -8,7 +8,7 @@ from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,Q
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.3.0"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.4.0"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))
@@ -78,6 +78,7 @@ class Center(QWidget):
         self.release=QPushButton("Открыть новую версию");self.release.setEnabled(False);self.release.clicked.connect(lambda:openurl(self.release_url) if self.release_url else None);self.updates.addWidget(self.release)
         self.updates.addWidget(self.info("Обновления безопасности Ubuntu устанавливаются автоматически. Остальные пакеты, ядро, драйверы и приложения доступны через системные репозитории. Для обновлений самого Curto проверяются опубликованные версии; установка пакета требует подтверждения."))
         discover=QPushButton("Обновления Ubuntu и приложений");discover.clicked.connect(lambda:self.launch(["plasma-discover","--mode","Update"]));self.updates.addWidget(discover)
+        store=QPushButton("Открыть Curto Store");store.clicked.connect(lambda:self.launch(["curto-store"]));self.updates.addWidget(store)
         refresh=QPushButton("Обновить список системных пакетов");refresh.clicked.connect(lambda:self.admin_task("refresh"));self.updates.addWidget(refresh)
         self.updates.addStretch()
         self.accounts=self.page("Учётные записи","Локальный пользователь и GitHub.")
