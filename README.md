@@ -1,22 +1,20 @@
-# Curto OS Liquid — 0.5.0 Preview
+# Curto OS Liquid — 0.6.0 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid 0.5.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52349767867/artifacts/18072897865)
+[![Скачать Curto OS Liquid 0.6.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52353499112/artifacts/18074124119)
 
-**Curto Liquid 0.5.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.6.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto EXE Lab & system improvements — 0.6.0 (next build)
+## Curto EXE Lab & system improvements — 0.6.0
 
 - Independent experimental x86-64 PE32+ interpreter, no Wine or other compatibility runtime. Original demo EXEs, GUI and file association. Limited Win32 APIs; complex Windows apps and games are not supported. [Compatibility notes](compat/README.md).
 - System maintenance dashboard, local PCI/USB and service diagnostics, sound settings and cache cleanup with admin confirmation.
 - Faster store search, persistent transaction status, more accessible settings layout, and new CLI commands.
-
-The current download still points to 0.5.0 until the new ISO passes the build and boot checks.
 
 ## Curto Tools & CLI — 0.5.0
 
