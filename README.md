@@ -10,6 +10,10 @@
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
+## Curto Recovery choice — 0.9.1 (next build)
+
+The setup wizard offers a checked-by-default local diagnostics checkbox on the desktop selection screen. Unchecking it disables the localhost:7192 service in the installed system and retains that choice across package upgrades. It can be enabled later in Curto Recovery.
+
 ## Curto Recovery — 0.9.0 (next build)
 
 Open [localhost:7192](http://localhost:7192/) on the installed system for the read-only local diagnostics dashboard. Recovery launches a separate desktop app, with administrator confirmation for repairs. The ISO includes the pinned Curto APT archive for future package updates. [Recovery documentation](diagnostics/README.md).

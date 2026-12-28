@@ -52,7 +52,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 0.9.0 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 0.9.1 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf
@@ -60,7 +60,7 @@ sudo tee rootfs/etc/calamares/modules/curto.conf <<'EOF'
 dontChroot: false
 timeout: 3600
 script:
-  - "/usr/local/sbin/curto-configure liquid"
+  - "/usr/local/sbin/curto-configure liquid on"
 EOF
 sudo install -Dm644 desktop/live-check.service rootfs/etc/systemd/system/curto-live-check.service
 sudo mkdir -p rootfs/etc/systemd/system/multi-user.target.wants

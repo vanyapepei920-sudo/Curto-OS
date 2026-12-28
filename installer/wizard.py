@@ -3,7 +3,7 @@ import os,sys,subprocess
 from pathlib import Path
 from PyQt5.QtCore import Qt,QProcess,QTimer
 from PyQt5.QtGui import QIcon,QPixmap
-from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QStackedWidget,QPushButton,QComboBox,QLineEdit,QRadioButton,QButtonGroup,QMessageBox,QScrollArea)
+from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QStackedWidget,QPushButton,QComboBox,QLineEdit,QRadioButton,QButtonGroup,QMessageBox,QScrollArea,QCheckBox)
 
 OPTIONS=[
  ("liquid","LIQUID","Стекло, эффекты и гибкая настройка","Glass, effects and customization",False),
@@ -39,7 +39,9 @@ class Wizard(QWidget):
   QPushButton:disabled {background:#202b3e;color:#7490ac;}
   QComboBox,QLineEdit {background:#0e172c;color:#eef6ff;border:1px solid #48668b;border-radius:9px;padding:9px;}
   QComboBox QAbstractItemView {background:#14263f;selection-background-color:#37618b;color:#fff;}
-  QRadioButton {font-weight:600;spacing:9px;}
+  QRadioButton,QCheckBox {font-weight:600;spacing:9px;}
+  QCheckBox::indicator {width:18px;height:18px;border:2px solid #6889b2;border-radius:4px;background:#13203b;}
+  QCheckBox::indicator:checked {background:#65d9ee;border:3px solid #c1f9ff;}
   QRadioButton::indicator {width:18px;height:18px;border:2px solid #6889b2;border-radius:10px;background:#13203b;}
   QRadioButton::indicator:checked {background:#64d9ee;border:2px solid #b5f6ff;}
   QScrollArea {border:0;background:transparent;}
@@ -50,7 +52,7 @@ class Wizard(QWidget):
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(200);r=QVBoxLayout(rail);r.setContentsMargins(16,18,16,18);r.setSpacing(10)
   icon=QLabel();pm=QPixmap(str(ART/"logo.png"));icon.setPixmap(pm.scaled(66,66,Qt.KeepAspectRatio,Qt.SmoothTransformation));r.addWidget(icon)
   title=QLabel("CURTO OS");title.setObjectName("logo");r.addWidget(title)
-  version=QLabel("LIQUID / SETUP 0.6");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
+  version=QLabel("LIQUID / SETUP 0.9.1");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
   self.steps=[]
   for ru,en in [("Начало","Welcome"),("Сеть","Network"),("Рабочий стол","Desktop"),("Проверка","Review")]:
    l=QLabel();self.bind(l,ru,en);self.steps.append(l);r.addWidget(l)
@@ -104,6 +106,9 @@ class Wizard(QWidget):
    radio=QRadioButton(name);self.group.addButton(radio);self.cards[key]=radio;col.addWidget(radio);col.addWidget(self.label(ru,en,"muted"))
    grid.addWidget(tile,i//2,i%2)
   self.cards["liquid"].setChecked(True);scroll.setWidget(container);l.addWidget(scroll,1)
+  tools=QFrame();tools.setObjectName("tile");options=QVBoxLayout(tools);options.setContentsMargins(12,9,12,9)
+  self.diagnostics=QCheckBox();self.bind(self.diagnostics,"Включить локальную диагностику (localhost:7192)","Enable local diagnostics (localhost:7192)");self.diagnostics.setChecked(True);options.addWidget(self.diagnostics)
+  options.addWidget(self.label("Проверка системы и восстановление. Только на этом компьютере; можно изменить позже.","System health and recovery. Local computer only; change later in Curto Recovery.","muted"));l.addWidget(tools)
  def review(self):
   l=self.layout_page("Всё готово к установке","Ready to continue","Далее выберите язык системы, часовой пояс, клавиатуру, диск и учётную запись.","Next, select your language, time zone, keyboard, disk and user account.")
   self.review_text=QLabel();self.review_text.setWordWrap(True);l.addWidget(self.review_text)
@@ -118,7 +123,7 @@ class Wizard(QWidget):
   self.back.setEnabled(self.page>0 and self.proc is None)
   self.next.setEnabled(self.proc is None)
   self.next.setText(self.tr("Перейти к разметке","Continue to installer") if self.page==3 else self.tr("Далее","Next"))
-  if self.page==3:self.review_text.setText(self.tr("Рабочий стол: ","Desktop: ")+self.choice().upper()+"\n"+self.tr("Ничего на диске ещё не изменено.","No disk changes have been made yet."))
+  if self.page==3:self.review_text.setText(self.tr("Рабочий стол: ","Desktop: ")+self.choice().upper()+"\n"+self.tr("Локальная диагностика: ","Local diagnostics: ")+(self.tr("включена","enabled") if self.diagnostics.isChecked() else self.tr("выключена","disabled"))+"\n"+self.tr("Ничего на диске ещё не изменено.","No disk changes have been made yet."))
  def run_nm(self,args,callback):
   if self.proc:return
   p=QProcess(self);self.proc=p;self.scanbtn.setEnabled(False);self.connectbtn.setEnabled(False);self.set_page(self.page)
@@ -142,6 +147,9 @@ class Wizard(QWidget):
   if self.password.text():args.extend(["password",self.password.text()])
   self.password.clear();self.net_status.setText(self.tr("Подключение…","Connecting…"))
   self.run_nm(args,lambda code,out:self.net_status.setText(self.tr("Wi-Fi подключён.","Wi-Fi connected.") if code==0 else self.tr("Не удалось подключиться. Проверьте пароль.","Could not connect. Check the password.")))
+ def setup_config(self):
+  mode='on' if self.diagnostics.isChecked() else 'off'
+  return 'dontChroot: false\ntimeout: 3600\nscript:\n  - "/usr/local/sbin/curto-configure '+self.choice()+' '+mode+'"\n'
  def advance(self):
   if self.proc:return
   if self.page<3:self.set_page(self.page+1);return
@@ -150,7 +158,7 @@ class Wizard(QWidget):
    try:subprocess.run(["getent","hosts","archive.ubuntu.com"],timeout=7,check=True,stdout=subprocess.DEVNULL)
    except (OSError,subprocess.SubprocessError):
     QMessageBox.warning(self,self.tr("Нужно подключение","Internet required"),self.tr("Подключите сеть или выберите офлайн-окружение.","Connect to the internet or select an offline desktop."));self.set_page(1);return
-  try:Path("/etc/calamares/modules/curto.conf").write_text('dontChroot: false\ntimeout: 3600\nscript:\n  - "/usr/local/sbin/curto-configure '+choice+'"\n')
+  try:Path("/etc/calamares/modules/curto.conf").write_text(self.setup_config())
   except OSError as e:QMessageBox.critical(self,"Curto OS",str(e));return
   QApplication.exit(0)
  def exit_wizard(self):
@@ -163,6 +171,9 @@ app=QApplication(sys.argv)
 w=Wizard()
 if "--self-test" in sys.argv:
  assert w.stack.count()==4 and w.choice()=="liquid" and len(w.cards)==5
+ assert w.diagnostics.isChecked() and "curto-configure liquid on" in w.setup_config()
+ w.diagnostics.setChecked(False);w.set_page(3);assert "curto-configure liquid off" in w.setup_config() and "выключена" in w.review_text.text()
+ w.diagnostics.setChecked(True)
  w.show();app.processEvents()
  for i in range(4):
   w.set_page(i);app.processEvents();assert w.grab().save("/tmp/curto-installer-"+str(i)+".png")

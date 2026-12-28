@@ -1,9 +1,15 @@
 #!/bin/sh
 set -e
 if [ "$1" = configure ]; then
-  deb-systemd-helper enable curto-diagnostics.service >/dev/null || true
-  if [ -d /run/systemd/system ]; then
-    systemctl daemon-reload || true
-    deb-systemd-invoke restart curto-diagnostics.service >/dev/null || true
+  if [ -f /etc/curto/diagnostics-disabled ]; then
+    deb-systemd-helper disable curto-diagnostics.service >/dev/null || true
+    systemctl --root=/ disable curto-diagnostics.service >/dev/null || true
+    if [ -d /run/systemd/system ]; then deb-systemd-invoke stop curto-diagnostics.service >/dev/null || true; fi
+  else
+    deb-systemd-helper enable curto-diagnostics.service >/dev/null || true
+    if [ -d /run/systemd/system ]; then
+      systemctl daemon-reload || true
+      deb-systemd-invoke restart curto-diagnostics.service >/dev/null || true
+    fi
   fi
 fi

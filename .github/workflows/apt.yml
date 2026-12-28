@@ -35,6 +35,7 @@ jobs:
           persist-credentials: false
       - name: Build and verify eight independent packages
         run: |
+          bash diagnostics/test-preference.sh
           bash packaging/build-debs.sh
           for p in dist/packages/*.deb; do dpkg-deb --info "$p"; done
       - name: Install suite and verify actual application commands

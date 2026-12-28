@@ -21,6 +21,10 @@ class Window(QWidget):
         title=QLabel("Curto Recovery");title.setObjectName("title");l.addWidget(title)
         info=QLabel("Выберите безопасное действие. Для изменений потребуется пароль локального администратора.");info.setWordWrap(True);info.setObjectName("muted");l.addWidget(info)
         self.buttons=[]
+        portal=QHBoxLayout()
+        for action,name,desc in (("portal-on","Включить localhost:7192","Включить локальную диагностику и её автозапуск."),("portal-off","Выключить localhost:7192","Отключить службу и сохранить этот выбор после обновлений.")):
+            btn=QPushButton(name);btn.clicked.connect(lambda _,a=action,n=name,d=desc:self.start(a,n,d));self.buttons.append(btn);portal.addWidget(btn)
+        l.addLayout(portal)
         for action,name,desc in ACTIONS:
             frame=QFrame();frame.setObjectName("card");row=QHBoxLayout(frame)
             col=QVBoxLayout();head=QLabel(name);head.setStyleSheet("font-weight:650");col.addWidget(head)

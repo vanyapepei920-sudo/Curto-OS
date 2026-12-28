@@ -71,6 +71,7 @@ put 644 vpn/README.md usr/share/doc/curto-vpn/README.md
 finish curto-vpn 'python3, python3-pyqt5, network-manager, network-manager-openvpn, curl' 'Curto VPN and Xray proxy manager' no amd64
 start curto-diagnostics
 put 644 diagnostics/server.py usr/lib/curto-diagnostics/server.py
+put 755 diagnostics/preference.sh usr/libexec/curto-diagnostics-preference
 put 755 diagnostics/curto-repair.py usr/bin/curto-repair
 put 755 diagnostics/repair-admin.py usr/libexec/curto-repair-admin
 put 644 diagnostics/org.curto.repair.policy usr/share/polkit-1/actions/org.curto.repair.policy

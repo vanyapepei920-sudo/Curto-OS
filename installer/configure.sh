@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
+/usr/libexec/curto-diagnostics-preference "${2:-on}"
 session=plasma
 case "$1" in
  liquid) ;;
