@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Curto VPN
+Comment=VPN and proxy profiles
+Exec=curto-vpn
+Icon=network-vpn
+Terminal=false
+Categories=Network;Security;

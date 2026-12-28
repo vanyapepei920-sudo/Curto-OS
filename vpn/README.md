@@ -1,0 +1,9 @@
+# Curto VPN
+Curto VPN provides a native PyQt interface and uses the upstream Xray-core engine v26.9.9, bundled in the amd64 package. Upstream source and license: https://github.com/XTLS/Xray-core/tree/v26.9.9 (MPL-2.0). The binary is downloaded from the versioned official release and checked against its GitHub asset SHA-256 digest. The upstream engine is not an original Curto component.
+- Import VLESS, VMess, Trojan, Shadowsocks, SOCKS5, open HTTPS subscriptions (plain/base64), or supported Xray JSON outbounds. Common TCP, WebSocket, gRPC, HTTPUpgrade and XHTTP; TLS/REALITY. Unsupported parameters may require a compatible JSON outbound.
+- Happ standard share links and ordinary subscriptions are supported, but encrypted proprietary happ://crypto links are not. Ask the provider for open configuration. No decryption bypass is attempted.
+- Xray uses localhost SOCKS5 and HTTP proxies; configure your individual applications to use these. This is NOT a system-wide Xray tunnel or kill switch. Direct traffic from other apps is unaffected.
+- WireGuard .conf and OpenVPN .ovpn import through NetworkManager for system VPN routing; imported routes define actual tunnel coverage. Password-protected profiles may require the desktop NetworkManager editor. Importing removes automatic connection where supported.
+- No VPN provider/server/account included. Your own valid remote profiles are required. No claim of tested public-provider connectivity.
+- Saved profiles include credentials, stored in the user's private configuration directory; the files are not encrypted at rest. The IP check contacts api.ipify.org only on request.
+- Curto VPN does not need administrative access for Xray. NetworkManager may ask the local user for permission. Xray exits when the GUI closes. To disconnect a NetworkManager VPN, use the app button or system network settings.

@@ -25,7 +25,7 @@ jobs:
           sudo mount -o loop,ro upstream.iso media
       - name: Build bootable image
         run: bash scripts/build.sh
-      - name: Save installer, store, tools and EXE preview screenshots
+      - name: Save installer, store, tools, EXE and VPN preview screenshots
         uses: actions/upload-artifact@v6
         with:
           name: Curto-UI-Preview
@@ -60,4 +60,4 @@ jobs:
           set -euo pipefail
           split -b 1800M -d Curto-Liquid-amd64.iso Curto-Liquid-amd64.iso.part
           sha256sum Curto-Liquid-amd64.iso.part* > PARTS.sha256
-          gh release create "liquid-0.7.0-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Curto Liquid 0.7.0 Preview" --notes "Complete ISO in Actions. Concatenate release parts in numeric order and verify SHA256SUMS. Manual install test pending." Curto-Liquid-amd64.iso.part* SHA256SUMS PARTS.sha256 dist/packages/*.deb dist/packages/CURTO-DEBS.sha256
+          gh release create "liquid-0.8.0-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --prerelease --title "Curto Liquid 0.8.0 Preview" --notes "Complete ISO in Actions. Concatenate release parts in numeric order and verify SHA256SUMS. Manual install test pending." Curto-Liquid-amd64.iso.part* SHA256SUMS PARTS.sha256 dist/packages/*.deb dist/packages/CURTO-DEBS.sha256

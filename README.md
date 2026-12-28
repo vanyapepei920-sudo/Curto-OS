@@ -10,6 +10,12 @@
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
+## Curto VPN — 0.8.0 (next build)
+
+Native VPN and proxy manager. Import standard Happ-compatible links, open subscriptions, Xray JSON outbounds, WireGuard and OpenVPN files. The bundled original upstream Xray-core provides localhost SOCKS5/HTTP proxying; WireGuard/OpenVPN use NetworkManager for system VPN traffic. No provider account is supplied. Encrypted Happ links and system-wide Xray tunneling are not supported. [VPN documentation](vpn/README.md).
+
+The current download still points to the previous verified ISO until the new build passes.
+
 ## Curto APT packages — 0.7.0
 
 Six separately installable Debian packages: `curto-cli`, `curto-center`, `curto-store`, `curto-tools`, `curto-exe`, and the `curto-suite` metapackage. The store includes a Curto apps category. Existing applications can be upgraded from our signed APT archive after signing key initialization. See [APT setup and installation](packaging/README.md).

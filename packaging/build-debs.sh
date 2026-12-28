@@ -11,11 +11,11 @@ trap 'rm -rf "$tmp"' EXIT
 start() { root="$tmp/$1"; mkdir -p "$root/DEBIAN"; }
 put() { install -D -m "$1" "$2" "$root/$3"; }
 finish() {
-  local name=$1 deps=$2 description=$3 migrate=${4:-no}
+  local name=$1 deps=$2 description=$3 migrate=${4:-no} arch=${5:-all}
   cat > "$root/DEBIAN/control" <<EOF
 Package: $name
 Version: $version
-Architecture: all
+Architecture: $arch
 Maintainer: Curto OS project <curto@users.noreply.github.com>
 Depends: $deps
 Section: utils
@@ -26,7 +26,7 @@ EOF
     printf 'Breaks: curto-center (<< 0.7.0)\nReplaces: curto-center (<< 0.7.0)\n' >> "$root/DEBIAN/control"
   fi
   find "$root" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-  dpkg-deb --build --root-owner-group "$root" "$out/${name}_${version}_all.deb"
+  dpkg-deb --build --root-owner-group "$root" "$out/${name}_${version}_${arch}.deb"
 }
 start curto-cli
 put 755 tools/curto.py usr/bin/curto
@@ -58,6 +58,17 @@ put 644 compat/curto-exe.desktop usr/share/applications/curto-exe.desktop
 put 644 compat/README.md usr/share/doc/curto-exe/README.md
 python3 compat/test_engine.py --output "$root/usr/share/curto-exe/examples"
 finish curto-exe 'python3, python3-pyqt5, desktop-file-utils' 'Experimental original PE32+ application interpreter' yes
+start curto-vpn
+bash vpn/fetch-core.sh "$tmp/xray"
+python3 vpn/test_profiles.py "$tmp/xray/xray"
+put 755 vpn/curto-vpn.py usr/bin/curto-vpn
+put 644 vpn/profiles.py usr/lib/curto-vpn/profiles.py
+put 644 vpn/curto-vpn.desktop usr/share/applications/curto-vpn.desktop
+put 755 "$tmp/xray/xray" usr/lib/curto-vpn/xray
+for dat in geoip.dat geosite.dat; do if [[ -f "$tmp/xray/$dat" ]]; then put 644 "$tmp/xray/$dat" "usr/lib/curto-vpn/$dat"; fi; done
+put 644 "$tmp/xray/LICENSE" usr/share/doc/curto-vpn/xray-LICENSE
+put 644 vpn/README.md usr/share/doc/curto-vpn/README.md
+finish curto-vpn 'python3, python3-pyqt5, network-manager, network-manager-openvpn, curl' 'Curto VPN and Xray proxy manager' no amd64
 start curto-suite
-finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version)" 'Complete Curto application suite'
-(cd "$out" && sha256sum curto-*_"$version"_all.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)
+finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version)" 'Complete Curto application suite'
+(cd "$out" && sha256sum curto-*_"$version"_*.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)
