@@ -1,16 +1,16 @@
-# Curto OS Liquid — 0.6.0 Preview
+# Curto OS Liquid — 0.7.0 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid 0.6.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52353499112/artifacts/18074124119)
+[![Скачать Curto OS Liquid 0.7.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52354856389/artifacts/18075017912)
 
-**Curto Liquid 0.6.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.7.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto APT packages — 0.7.0 (next build)
+## Curto APT packages — 0.7.0
 
 Six separately installable Debian packages: `curto-cli`, `curto-center`, `curto-store`, `curto-tools`, `curto-exe`, and the `curto-suite` metapackage. The store includes a Curto apps category. Existing applications can be upgraded from our signed APT archive after signing key initialization. See [APT setup and installation](packaging/README.md).
 
