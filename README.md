@@ -1,16 +1,16 @@
-# Curto OS Liquid — 0.7.0 Preview
+# Curto OS Liquid — 0.9.1 Preview
 
 > **Важно: для скачивания необходимо авторизоваться в аккаунте GitHub.** Если вы ещё не вошли, [войдите в GitHub](https://github.com/login), затем нажмите кнопку ниже.
 >
 > **Important: you must be signed in to GitHub to download the ISO.** If you are not signed in, [sign in to GitHub](https://github.com/login), then click the download button below.
 
-[![Скачать Curto OS Liquid 0.7.0 — ISO в ZIP, 5.33 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.33%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52354856389/artifacts/18075017912)
+[![Скачать Curto OS Liquid 0.9.1 — ISO в ZIP, 5.37 GB](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.37%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52360809522/artifacts/18076844531)
 
-**Curto Liquid 0.7.0 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 0.9.1 · ISO для x86-64 в ZIP-архиве.** Архив доступен до 2027-03-28. После скачивания распакуйте ZIP и проверьте SHA256SUMS.
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
-## Curto Recovery choice — 0.9.1 (next build)
+## Curto Recovery choice — 0.9.1
 
 The setup wizard offers a checked-by-default local diagnostics checkbox on the desktop selection screen. Unchecking it disables the localhost:7192 service in the installed system and retains that choice across package upgrades. It can be enabled later in Curto Recovery.
 
