@@ -1,23 +1,23 @@
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Mon, 28 Dec 2026 18:40:57 +0000
+Date: Mon, 28 Dec 2026 18:44:08 +0000
 Label: CurtoOS
 Origin: CurtoOS
 Suite: stable
 MD5Sum:
- 3b485f39fed48b3fd0403142e1b40e34            14533 main/binary-amd64/Packages
- b893d0db4909a8575523d5427f54e7b2             4656 main/binary-amd64/Packages.gz
- e8a61977865814ef7194f435857b9a22             4200 main/binary-amd64/Packages.xz
+ 587dee6194e7d8212672251877de3041            20071 main/binary-amd64/Packages
+ 45d3c9b296d9667ba08d921689121fa0             6124 main/binary-amd64/Packages.gz
+ 33d012c2a7a3075bf47126a0a86635b2             5424 main/binary-amd64/Packages.xz
 SHA1:
- 15320074c7a8ce6119766dfa7aa0d0623de21faf            14533 main/binary-amd64/Packages
- 4c4ce1a0d8568184c5903811d67e8332cf177717             4656 main/binary-amd64/Packages.gz
- a4524245fc98be23c018bd6323468dbd290f00c1             4200 main/binary-amd64/Packages.xz
+ 426027cdc4004c5090c6db44cfb03ab9f27ecf1d            20071 main/binary-amd64/Packages
+ b6d1e0c91a83c8e35ac7b6d2e5f4236823fa697a             6124 main/binary-amd64/Packages.gz
+ bc758331a6d227e0696971c53bc1bd2e70947b77             5424 main/binary-amd64/Packages.xz
 SHA256:
- 1a960a21a59f587ee161ad440e23b89c3522d296bd5987f219322e5099edd4b6            14533 main/binary-amd64/Packages
- 7778d15d643bb926b4edb5af36c21da525dd68460f2a326b5725aa2861a28125             4656 main/binary-amd64/Packages.gz
- a97232525d86e921bccc650af222f3c0538b8e5d2600ec3b6abff39ce7ceda8d             4200 main/binary-amd64/Packages.xz
+ 0cc4fe3ebbee88ab674d85c5d3b507f5e8d390c14be3a9b5a7b13aa8e9953ed2            20071 main/binary-amd64/Packages
+ bc237aba68aaeadb53d5f9ef371d25fa76cb658a979e1223f8d5babc5fb9d73f             6124 main/binary-amd64/Packages.gz
+ 1e34cb2da48e393bbae6f4b338468c25a2880385c137276d4b674185dfa657c3             5424 main/binary-amd64/Packages.xz
 SHA512:
- 967d17b26e0d8e400263ee0929f4e6c8bcde5e4aca2ed877edc0261a8f6529ff72d577a7f24b9e2202406b40f5d52745b2ff668db69241a85e15b2264b374690            14533 main/binary-amd64/Packages
- 436f2b7ac2a3d9ceba111a96f1838c3b0b4fac7ce9d059855911f2d6a23e52f42981034d0b838a25eca3bcf0be4b9e0b24b6cb6accf0432b8594d1381cc5bfcf             4656 main/binary-amd64/Packages.gz
- d5e552583abafc50d024907ae563fb5383f07982034be7bc32e928c75c6cb257484f4883f71246abbd5cd55b85dbdb5637f1a97a42ef1c2a85f18bba8646e442             4200 main/binary-amd64/Packages.xz
+ 3f097025ba98b1373e691c0c83db433495e881b44bc5f28c610b621d86b6928d949a6a0c9e808cce7b322c85de0b4a63f0ea94e28c3c084afd09118527268028            20071 main/binary-amd64/Packages
+ 79efeb0862a233826b5eaef3a1bc03ea489faae48dd603cb46f75fbd69d8528df61911ac49c1f50e70604bfe98eab0d8dcb5790c8f7310df98f22fa3f3ce7b6f             6124 main/binary-amd64/Packages.gz
+ 31af35db0794fd9324de2cc05f3cf6ea80c0c9ab4eb5c63b1b94fa27b2856f181cf74dd7ee335ed4ea153ceb490fa5d723741429824d92bc3fcb0f59dc053ad9             5424 main/binary-amd64/Packages.xz
