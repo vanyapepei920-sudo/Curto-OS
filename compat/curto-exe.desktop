@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Curto EXE Lab
+Name[ru]=Curto EXE — запуск Windows
+Comment=Experimental independent PE32+ interpreter
+Comment[ru]=Экспериментальный интерпретатор Windows EXE
+Exec=curto-exe %f
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;
+Icon=application-x-executable
+Terminal=false
+Categories=System;Utility;

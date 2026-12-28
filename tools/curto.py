@@ -3,7 +3,7 @@
 import argparse,json,os,platform,re,shutil,subprocess,sys
 from pathlib import Path
 VERSION_FILE=Path("/usr/share/curto-center/version")
-VERSION=VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else "0.5.0"
+VERSION=VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else "0.6.0"
 PKG=re.compile(r"^[a-z0-9][a-z0-9+.-]*(?::[a-z0-9][a-z0-9-]*)?$")
 PROFILES=("balanced","performance","power-saver")
 
@@ -70,7 +70,8 @@ def parser():
  a=sub.add_parser("profile",help="view or change supported power profile");a.add_argument("mode",nargs="?",choices=("list","current",*PROFILES),default="current")
  a=sub.add_parser("game",help="launch an explicitly chosen game with GameMode");a.add_argument("--hud",action="store_true",help="enable MangoHud");a.add_argument("command",nargs=argparse.REMAINDER)
  a=sub.add_parser("cache",help="view or explicitly clean downloaded APT archives");a.add_argument("--clean",action="store_true")
- for key,desc in [("net","network device status"),("space","mounted filesystem sizes"),("battery","battery charge if available"),("store","open Curto Store"),("support","open Curto Support"),("tools","open Curto Tools"),("settings","open Curto Settings")]:
+ a=sub.add_parser("exe",help="open the experimental Curto EXE interpreter");a.add_argument("file",nargs="?")
+ for key,desc in [("devices","list detected PCI and USB devices"),("services","show failed system services"),("logs","show recent local warning logs"),("files","open the file manager"),("audio","open audio mixer"),("net","network device status"),("space","mounted filesystem sizes"),("battery","battery charge if available"),("store","open Curto Store"),("support","open Curto Support"),("tools","open Curto Tools"),("settings","open Curto Settings")]:
   sub.add_parser(key,help=desc)
  return p
 def main(argv=None):
@@ -134,6 +135,13 @@ def main(argv=None):
   if not bats:print("No battery detected.");return 0
   for b in bats:print(b.name,read(b/"capacity","?")+"%",read(b/"status",""))
   return 0
+ if a.action=="devices":
+  print("PCI devices:");rc=call(["lspci","-nn"]);print("\nUSB devices:");return call(["lsusb"]) or rc
+ if a.action=="services":return call(["systemctl","--failed","--no-pager"])
+ if a.action=="logs":return call(["journalctl","-b","-p","warning","-n","50","--no-pager"])
+ if a.action=="files":return gui("xdg-open",str(Path.home()))
+ if a.action=="audio":return gui("pavucontrol")
+ if a.action=="exe":return gui("curto-exe",*([a.file] if a.file else []))
  if a.action=="store":return gui("curto-store")
  if a.action in ("support","settings"):return gui("curto-center")
  if a.action=="tools":return gui("curto-tools")

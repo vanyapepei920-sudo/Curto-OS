@@ -53,8 +53,16 @@ class Tools(QWidget):
   self.report=QTextEdit();self.report.setReadOnly(True);d.addWidget(self.report,1)
   row=QHBoxLayout();check=QPushButton("Запустить диагностику");check.clicked.connect(self.diagnose);row.addWidget(check)
   copy=QPushButton("Скопировать отчёт");copy.clicked.connect(lambda:QApplication.clipboard().setText(self.report.toPlainText()));row.addWidget(copy);d.addLayout(row);self.tabs.addTab(diag,"Диагностика")
+  service=QWidget();s=QVBoxLayout(service);s.setContentsMargins(17,17,17,17);s.setSpacing(10)
+  self.cache_status=QLabel("Кэш установочных пакетов APT");self.cache_status.setWordWrap(True);s.addWidget(self.cache_status)
+  cache=QPushButton("Очистить кэш APT");cache.clicked.connect(self.clean_cache);s.addWidget(cache)
+  row=QHBoxLayout();devices=QPushButton("Устройства PCI и USB");devices.clicked.connect(lambda:self.local_report("devices"));row.addWidget(devices)
+  failures=QPushButton("Службы с ошибками");failures.clicked.connect(lambda:self.local_report("services"));row.addWidget(failures);s.addLayout(row)
+  audio=QPushButton("Настройка звука");audio.clicked.connect(lambda:self.launch(["pavucontrol"]));s.addWidget(audio)
+  self.service_report=QTextEdit();self.service_report.setReadOnly(True);s.addWidget(self.service_report,1)
+  self.tabs.addTab(service,"Обслуживание");self.refresh_cache()
   quick=QHBoxLayout()
-  for label,args in [("Магазин",["curto-store"]),("Поддержка",["curto-center"]),("Обновления",["curto-center","--updates"])]:
+  for label,args in [("Магазин",["curto-store"]),("Поддержка",["curto-center"]),("Обновления",["curto-center","--updates"]),("Windows EXE",["curto-exe"])]:
    b=QPushButton(label);b.clicked.connect(lambda checked=False,a=args:self.launch(a));quick.addWidget(b)
   l.addLayout(quick)
   self.timer=QTimer(self);self.timer.timeout.connect(self.refresh);self.timer.start(1500);self.refresh()
@@ -113,13 +121,26 @@ class Tools(QWidget):
   gm=which("gamemoderun");hud=which("mangohud") if self.hud.isChecked() else None
   if not gm:QMessageBox.warning(self,"Игра","GameMode недоступен.");return
   self.launch([gm,*([hud] if hud else []),exe])
+ def refresh_cache(self):
+  try:size=sum(p.stat().st_size for p in Path("/var/cache/apt/archives").glob("*.deb") if p.is_file())
+  except OSError:size=0
+  self.cache_status.setText(f"Кэш APT: {size/1048576:.1f} МиБ. Очистка не удаляет установленные программы или личные файлы.")
+ def clean_cache(self):
+  if QMessageBox.question(self,"Очистка APT","Удалить только скачанные архивы пакетов из системного кэша?")!=QMessageBox.Yes:return
+  def done(c,o,e):
+   self.refresh_cache();self.service_report.setPlainText("Кэш успешно очищен." if c==0 else (e or "Действие отменено или недоступно."))
+  self.run("cache",["pkexec","/usr/libexec/curto-admin","clean-cache"],done)
+ def local_report(self,action):
+  if action not in ("devices","services"):return
+  self.service_report.setPlainText("Получаем локальные данные…")
+  self.run("service-report",["curto",action],lambda c,o,e:self.service_report.setPlainText(o+e))
  def diagnose(self):
   self.report.setPlainText("Выполняем локальную диагностику…")
   self.run("doctor",["curto","doctor"],lambda c,o,e:self.report.setPlainText(o+e))
 def main():
  app=QApplication(sys.argv);test="--self-test" in sys.argv;w=Tools(test);w.show()
  if test:
-  app.processEvents();assert w.tabs.count()==3
+  app.processEvents();assert w.tabs.count()==4
   assert w.grab().save("/tmp/curto-tools-preview.png");print("CURTO_TOOLS_UI_OK");return 0
  return app.exec_()
 if __name__=="__main__":sys.exit(main())

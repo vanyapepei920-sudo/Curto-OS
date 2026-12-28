@@ -1,7 +1,7 @@
 _curto_complete() {
     local cur="${COMP_WORDS[COMP_CWORD]}"
     if [[ $COMP_CWORD -eq 1 ]]; then
-        COMPREPLY=( $(compgen -W 'help version status info doctor update install remove search profile game cache net space battery store support settings tools --version' -- "$cur") )
+        COMPREPLY=( $(compgen -W 'help version status info doctor update install remove search profile game cache net space battery devices services logs files audio exe store support settings tools --version' -- "$cur") )
     elif [[ ${COMP_WORDS[1]} == profile ]]; then
         COMPREPLY=( $(compgen -W 'list current balanced performance power-saver' -- "$cur") )
     elif [[ ${COMP_WORDS[1]} == update ]]; then

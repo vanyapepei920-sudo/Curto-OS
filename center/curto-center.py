@@ -4,11 +4,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 from PyQt5.QtCore import Qt, QProcess, QProcessEnvironment, QUrl, QTimer, QSettings
 from PyQt5.QtGui import QDesktopServices
-from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,QTextEdit,QComboBox,QVBoxLayout,QHBoxLayout,QListWidget,QStackedWidget,QMessageBox,QFrame,QCheckBox)
+from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,QTextEdit,QComboBox,QVBoxLayout,QHBoxLayout,QListWidget,QStackedWidget,QMessageBox,QFrame,QCheckBox,QScrollArea)
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.5.0"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "0.6.0"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))
@@ -80,6 +80,7 @@ class Center(QWidget):
         discover=QPushButton("Обновления Ubuntu и приложений");discover.clicked.connect(lambda:self.launch(["plasma-discover","--mode","Update"]));self.updates.addWidget(discover)
         store=QPushButton("Открыть Curto Store");store.clicked.connect(lambda:self.launch(["curto-store"]));self.updates.addWidget(store)
         tools=QPushButton("Инструменты Curto");tools.clicked.connect(lambda:self.launch(["curto-tools"]));self.updates.addWidget(tools)
+        exe=QPushButton("Curto EXE Lab • Windows-программы");exe.clicked.connect(lambda:self.launch(["curto-exe"]));self.updates.addWidget(exe)
         refresh=QPushButton("Обновить список системных пакетов");refresh.clicked.connect(lambda:self.admin_task("refresh"));self.updates.addWidget(refresh)
         self.updates.addStretch()
         self.accounts=self.page("Учётные записи","Локальный пользователь и GitHub.")
@@ -121,7 +122,7 @@ class Center(QWidget):
         l=QLabel(text);l.setWordWrap(True);return l
     def page(self,title,subtitle):
         frame=QFrame();frame.setObjectName("panel");layout=QVBoxLayout(frame);layout.setContentsMargins(23,23,23,23);layout.setSpacing(13)
-        heading=QLabel(title);heading.setStyleSheet("font-size:29px;font-weight:600");layout.addWidget(heading);layout.addWidget(self.info(subtitle));self.stack.addWidget(frame);return layout
+        heading=QLabel(title);heading.setStyleSheet("font-size:29px;font-weight:600");layout.addWidget(heading);layout.addWidget(self.info(subtitle));scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setFrameShape(QFrame.NoFrame);scroll.setWidget(frame);self.stack.addWidget(scroll);return layout
     def launch(self,args):
         if not shutil.which(args[0]):QMessageBox.warning(self,"Недоступно","Не установлено: "+args[0]);return
         try:subprocess.Popen(args,start_new_session=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

@@ -21,3 +21,5 @@ Commands are installed as part of the Curto package. Standard Linux commands are
 | curto store / support / settings / tools | Start a Curto graphical application |
 
 Aliases: curto-info, curto-update, curto-doctor, curto-game. Bash completion is installed. No diagnostics are uploaded automatically; no admin password is stored.
+
+Additional commands: `curto devices` lists PCI/USB, `curto services` reports failed services, `curto logs` prints recent local warning logs, `curto files` opens the file manager, `curto audio` opens the sound mixer, `curto exe [FILE.exe]` starts the experimental EXE interpreter. See [Curto EXE](../compat/README.md) for limitations.

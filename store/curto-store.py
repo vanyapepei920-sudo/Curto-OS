@@ -73,7 +73,7 @@ class Store(QWidget):
   outer=QHBoxLayout(self);outer.setContentsMargins(17,17,17,17);outer.setSpacing(15)
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(190);r=QVBoxLayout(rail);r.setContentsMargins(12,18,12,14);r.setSpacing(12)
   brand=QLabel("CURTO STORE");brand.setObjectName("brand");r.addWidget(brand)
-  small=QLabel("Liquid 0.5");small.setObjectName("muted");r.addWidget(small)
+  small=QLabel("Liquid 0.6");small.setObjectName("muted");r.addWidget(small)
   self.nav=QListWidget();self.nav.addItems(CATEGORIES);r.addWidget(self.nav,1)
   self.remote_btn=QPushButton("Подключить Flathub");self.remote_btn.clicked.connect(self.enable_flathub);r.addWidget(self.remote_btn)
   full=QPushButton("Полный системный каталог");full.clicked.connect(lambda:self.launch(["plasma-discover"]));r.addWidget(full)
@@ -82,12 +82,14 @@ class Store(QWidget):
   top=QHBoxLayout();self.head=QLabel("Все приложения");self.head.setObjectName("heading");top.addWidget(self.head,1)
   self.sources=QComboBox();self.sources.addItems(["Все источники","APT · Ubuntu","Flathub"]);self.sources.currentIndexChanged.connect(self.render);top.addWidget(self.sources)
   body.addLayout(top)
-  self.search=QLineEdit();self.search.setPlaceholderText("Поиск по названию, описанию или ID приложения");self.search.textChanged.connect(self.render);body.addWidget(self.search)
+  self.search=QLineEdit();self.search.setPlaceholderText("Поиск по названию, описанию или ID приложения");self.search_timer=QTimer(self);self.search_timer.setSingleShot(True);self.search_timer.setInterval(140);self.search_timer.timeout.connect(self.render)
+  self.search.textChanged.connect(lambda _:self.search_timer.start());body.addWidget(self.search)
+  self.count_label=QLabel("");self.count_label.setObjectName("muted");body.addWidget(self.count_label)
   self.hero=QFrame();self.hero.setObjectName("hero");h=QVBoxLayout(self.hero);h.setContentsMargins(16,12,16,12)
   title=QLabel("Играй. Создавай. Работай.");title.setStyleSheet("font-size:23px;font-weight:700;");h.addWidget(title)
   tagline=QLabel("Программы из системных репозиториев и Flathub.");tagline.setWordWrap(True);h.addWidget(tagline);body.addWidget(self.hero)
   self.scroll=QScrollArea();self.scroll.setWidgetResizable(True);self.content=QWidget();self.grid=QGridLayout(self.content);self.grid.setContentsMargins(0,0,0,0);self.grid.setSpacing(10);self.grid.setAlignment(Qt.AlignTop);self.scroll.setWidget(self.content);body.addWidget(self.scroll,1)
-  self.status=QLabel("Загружаем состояние приложений…");self.status.setWordWrap(True);self.status.setObjectName("muted");body.addWidget(self.status)
+  self.status=QLabel("Выберите приложение или откройте обновления.");self.status.setWordWrap(True);self.status.setObjectName("muted");body.addWidget(self.status)
   self.progress=QProgressBar();self.progress.setRange(0,0);self.progress.hide();body.addWidget(self.progress)
   self.details=QTextEdit();self.details.setReadOnly(True);self.details.setMaximumHeight(105);self.details.hide();body.addWidget(self.details)
   self.log_btn=QPushButton("Подробности операции");self.log_btn.clicked.connect(lambda:self.details.setVisible(not self.details.isVisible()));body.addWidget(self.log_btn,0,Qt.AlignRight)
@@ -182,6 +184,7 @@ class Store(QWidget):
   if not hasattr(self,"grid"):return
   cat=CATEGORIES[max(0,self.nav.currentRow())];q=self.search.text().strip();src=self.sources.currentIndex();self.head.setText(cat);self.hero.setVisible(cat=="Все приложения" and not q);self.clear()
   if cat=="Обновления":
+   self.count_label.setText("Обновление программ и системных пакетов")
    for i,(label,fun) in enumerate([("Проверить обновления Ubuntu",self.check_updates),("Установить системные обновления",lambda:self.launch(["plasma-discover","--mode","Update"])),("Обновить приложения Flatpak",self.update_flat),("Обновить каталог Flathub",self.refresh_flat)]):
     b=QPushButton(label);b.setEnabled(not self.busy);b.clicked.connect(fun);self.grid.addWidget(b,i,0,1,2)
    return
@@ -192,7 +195,7 @@ class Store(QWidget):
   for i,a in enumerate(rows):self.grid.addWidget(self.card(a),i//columns,i%columns)
   self.grid.setColumnStretch(0,1)
   if columns==2:self.grid.setColumnStretch(1,1)
-  if not self.busy:self.status.setText(str(len(rows))+" приложений в каталоге"+(" · Flathub подключён" if self.flathub else " · Flathub доступен по желанию"))
+  self.count_label.setText(str(len(rows))+" приложений"+(" · Flathub подключён" if self.flathub else " · Flathub доступен по желанию"))
  def resizeEvent(self,event):
   super().resizeEvent(event)
   if hasattr(self,"grid") and ((event.oldSize().width()>=900)!=(event.size().width()>=900)):self.render()

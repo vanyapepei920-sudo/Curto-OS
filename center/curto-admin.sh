@@ -4,5 +4,6 @@ set -euo pipefail
 case "$1" in
  check) exit 0 ;;
  refresh) exec /usr/bin/apt-get -o Acquire::Retries=2 update ;;
+ clean-cache) exec /usr/bin/apt-get clean ;;
  *) exit 2 ;;
 esac
