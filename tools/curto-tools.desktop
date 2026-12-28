@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Tools
+Name[ru]=Инструменты Curto
+Comment=Resources, gaming and diagnostics
+Comment[ru]=Ресурсы, игровые профили и диагностика
+Exec=curto-tools
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;

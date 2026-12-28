@@ -50,7 +50,7 @@ class Wizard(QWidget):
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(200);r=QVBoxLayout(rail);r.setContentsMargins(16,18,16,18);r.setSpacing(10)
   icon=QLabel();pm=QPixmap(str(ART/"logo.png"));icon.setPixmap(pm.scaled(66,66,Qt.KeepAspectRatio,Qt.SmoothTransformation));r.addWidget(icon)
   title=QLabel("CURTO OS");title.setObjectName("logo");r.addWidget(title)
-  version=QLabel("LIQUID / SETUP 0.4");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
+  version=QLabel("LIQUID / SETUP 0.5");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
   self.steps=[]
   for ru,en in [("Начало","Welcome"),("Сеть","Network"),("Рабочий стол","Desktop"),("Проверка","Review")]:
    l=QLabel();self.bind(l,ru,en);self.steps.append(l);r.addWidget(l)
