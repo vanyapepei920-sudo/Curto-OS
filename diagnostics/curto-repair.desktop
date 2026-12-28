@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Recovery
+Comment=Local diagnostics and repair
+Exec=curto-repair %u
+Icon=system-help
+Terminal=false
+Categories=System;Settings;
+MimeType=x-scheme-handler/curto-repair;

@@ -10,6 +10,15 @@ sudo install -d rootfs/tmp/curto-packages
 sudo cp dist/packages/*.deb rootfs/tmp/curto-packages/
 sudo chroot rootfs /bin/bash -c 'dpkg -i /tmp/curto-packages/*.deb'
 sudo rm -rf rootfs/tmp/curto-packages
+# Pin the existing permanent project archive key. Never trust a substituted key.
+key=$(mktemp)
+curl --proto '=https' -fLsS --retry 3 https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/apt-repository/curto-archive-keyring.gpg -o "$key"
+fingerprint=$(gpg --batch --show-keys --with-colons "$key" | awk -F: '$1=="fpr"{print $10;exit}')
+test "$fingerprint" = 1F4C0EBF63C1D7855C08027CC3916910A8DDDEFD
+sudo install -Dm644 "$key" rootfs/usr/share/keyrings/curto-archive-keyring.gpg
+rm "$key"
+printf '%s\n' 'deb [arch=amd64 signed-by=/usr/share/keyrings/curto-archive-keyring.gpg] https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/apt-repository/ stable main' | sudo tee rootfs/etc/apt/sources.list.d/curto.list
+sudo systemctl --root="$(realpath rootfs)" enable curto-diagnostics.service
 printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' | sudo tee rootfs/etc/apt/apt.conf.d/20auto-upgrades
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-center --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-store --self-test
@@ -17,6 +26,7 @@ sudo chroot rootfs /usr/bin/curto --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-tools --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-exe --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-vpn --self-test
+sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-repair --self-test
 sudo chroot rootfs /usr/bin/curto-exe --run /usr/share/curto-exe/examples/message-box.exe
 sudo chroot rootfs update-desktop-database /usr/share/applications
 mkdir -p installer-previews
@@ -24,6 +34,8 @@ sudo cp rootfs/tmp/curto-store-preview.png installer-previews/
 sudo rm rootfs/tmp/curto-store-preview.png
 sudo cp rootfs/tmp/curto-tools-preview.png installer-previews/
 sudo rm rootfs/tmp/curto-tools-preview.png
+sudo cp rootfs/tmp/curto-recovery-preview.png installer-previews/
+sudo rm rootfs/tmp/curto-recovery-preview.png
 sudo cp rootfs/tmp/curto-vpn-preview.png installer-previews/
 sudo rm rootfs/tmp/curto-vpn-preview.png
 sudo cp rootfs/tmp/curto-exe-preview.png installer-previews/
@@ -40,7 +52,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 0.8.0 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 0.9.0 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf

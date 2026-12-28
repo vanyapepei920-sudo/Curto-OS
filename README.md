@@ -10,6 +10,12 @@
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
+## Curto Recovery — 0.9.0 (next build)
+
+Open [localhost:7192](http://localhost:7192/) on the installed system for the read-only local diagnostics dashboard. Recovery launches a separate desktop app, with administrator confirmation for repairs. The ISO includes the pinned Curto APT archive for future package updates. [Recovery documentation](diagnostics/README.md).
+
+The current download still points to the previous verified ISO until the new build passes.
+
 ## Curto VPN — 0.8.0 (next build)
 
 Native VPN and proxy manager. Import standard Happ-compatible links, open subscriptions, Xray JSON outbounds, WireGuard and OpenVPN files. The bundled original upstream Xray-core provides localhost SOCKS5/HTTP proxying; WireGuard/OpenVPN use NetworkManager for system VPN traffic. No provider account is supplied. Encrypted Happ links and system-wide Xray tunneling are not supported. [VPN documentation](vpn/README.md).

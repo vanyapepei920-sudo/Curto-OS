@@ -3,7 +3,7 @@
 import argparse,json,os,platform,re,shutil,subprocess,sys
 from pathlib import Path
 VERSION_FILE=Path("/usr/share/curto-center/version")
-VERSION=VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else "0.7.0"
+VERSION=VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else "0.9.0"
 PKG=re.compile(r"^[a-z0-9][a-z0-9+.-]*(?::[a-z0-9][a-z0-9-]*)?$")
 PROFILES=("balanced","performance","power-saver")
 

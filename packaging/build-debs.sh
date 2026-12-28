@@ -69,6 +69,17 @@ for dat in geoip.dat geosite.dat; do if [[ -f "$tmp/xray/$dat" ]]; then put 644 
 put 644 "$tmp/xray/LICENSE" usr/share/doc/curto-vpn/xray-LICENSE
 put 644 vpn/README.md usr/share/doc/curto-vpn/README.md
 finish curto-vpn 'python3, python3-pyqt5, network-manager, network-manager-openvpn, curl' 'Curto VPN and Xray proxy manager' no amd64
+start curto-diagnostics
+put 644 diagnostics/server.py usr/lib/curto-diagnostics/server.py
+put 755 diagnostics/curto-repair.py usr/bin/curto-repair
+put 755 diagnostics/repair-admin.py usr/libexec/curto-repair-admin
+put 644 diagnostics/org.curto.repair.policy usr/share/polkit-1/actions/org.curto.repair.policy
+put 644 diagnostics/curto-diagnostics.service lib/systemd/system/curto-diagnostics.service
+put 644 diagnostics/curto-repair.desktop usr/share/applications/curto-repair.desktop
+put 644 diagnostics/curto-portal.desktop usr/share/applications/curto-portal.desktop
+put 644 diagnostics/README.md usr/share/doc/curto-diagnostics/README.md
+for script in postinst prerm postrm; do put 755 "diagnostics/$script" "DEBIAN/$script"; done
+finish curto-diagnostics 'python3, python3-pyqt5, pkexec, init-system-helpers, systemd, desktop-file-utils, xdg-utils' 'Local read-only diagnosis and authenticated repair'
 start curto-suite
-finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version)" 'Complete Curto application suite'
+finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version), curto-diagnostics (= $version)" 'Complete Curto application suite'
 (cd "$out" && sha256sum curto-*_"$version"_*.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)

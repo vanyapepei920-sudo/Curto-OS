@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Diagnostics
+Comment=Open local diagnostic portal
+Exec=xdg-open http://localhost:7192/
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;

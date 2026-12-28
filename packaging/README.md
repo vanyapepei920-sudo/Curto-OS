@@ -1,6 +1,6 @@
 # Curto APT archive — Ubuntu 24.04 amd64
 
-This is an independent Curto repository, not the official Ubuntu or Debian archive. Initial publication requires the owner to initialize a signing key. Until then, download the verified DEB artifact from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions/workflows/apt.yml) and run `sudo apt install ./*.deb` from the directory containing the seven packages.
+This is an independent Curto repository, not the official Ubuntu or Debian archive. Initial publication requires the owner to initialize a signing key. Until then, download the verified DEB artifact from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions/workflows/apt.yml) and run `sudo apt install ./*.deb` from the directory containing the eight packages.
 
 ## One-time owner setup (no local terminal)
 
@@ -27,6 +27,7 @@ sudo apt install curto-suite
 # Or install an individual application:
 sudo apt install curto-store
 sudo apt install curto-vpn
+sudo apt install curto-diagnostics
 ```
 
 Future packages can be updated via `sudo apt update && sudo apt upgrade`, PackageKit or the Curto updater. Each version must be immutable and incremented before publishing changed package content. The independent EXE interpreter is a limited experimental tool, not a general Windows compatibility layer.
