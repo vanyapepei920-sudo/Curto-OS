@@ -5,6 +5,10 @@ from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QScrollArea,QListWidget,QPushButton,QLineEdit,QComboBox,QMessageBox,QProgressBar,QTextEdit)
 # name, APT package, Flatpak app ID, category, description, icon
 APPS=[
+ ("Curto Settings","curto-center","","Curto","Поддержка, обновления и настройки учётной записи","preferences-system"),
+ ("Curto Tools","curto-tools","","Curto","Диагностика, игровые профили и мониторинг","utilities-system-monitor"),
+ ("Curto EXE Lab","curto-exe","","Curto","Экспериментальный запуск простых EXE без Wine","application-x-executable"),
+ ("Curto CLI","curto-cli","","Curto","Команды системы и администрирования","utilities-terminal"),
  ("Steam","","com.valvesoftware.Steam","Игры","Игровая библиотека и магазин Steam","steam"),
  ("Prism Launcher","","org.prismlauncher.PrismLauncher","Игры","Менеджер экземпляров Minecraft; нужна учётная запись игры","org.prismlauncher.PrismLauncher"),
  ("Lutris","lutris","net.lutris.Lutris","Игры","Организация и запуск компьютерных игр","lutris"),
@@ -39,7 +43,7 @@ APPS=[
  ("KeePassXC","keepassxc","org.keepassxc.KeePassXC","Инструменты","Локальный менеджер паролей","keepassxc"),
  ("KDE Connect","kdeconnect","org.kde.kdeconnect","Инструменты","Связь телефона с компьютером","kdeconnect"),
  ("Baobab","baobab","org.gnome.baobab","Инструменты","Анализ использования диска","baobab")]
-CATEGORIES=["Все приложения","Игры","Графика","Медиа","Работа","Интернет","Разработка","Инструменты","Установленные","Обновления"]
+CATEGORIES=["Все приложения","Curto","Игры","Графика","Медиа","Работа","Интернет","Разработка","Инструменты","Установленные","Обновления"]
 FLAT_ID=re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\.[A-Za-z0-9_.-]+$")
 APT_ID=re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
 def item(a,source):
@@ -73,7 +77,7 @@ class Store(QWidget):
   outer=QHBoxLayout(self);outer.setContentsMargins(17,17,17,17);outer.setSpacing(15)
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(190);r=QVBoxLayout(rail);r.setContentsMargins(12,18,12,14);r.setSpacing(12)
   brand=QLabel("CURTO STORE");brand.setObjectName("brand");r.addWidget(brand)
-  small=QLabel("Liquid 0.6");small.setObjectName("muted");r.addWidget(small)
+  small=QLabel("Liquid 0.7");small.setObjectName("muted");r.addWidget(small)
   self.nav=QListWidget();self.nav.addItems(CATEGORIES);r.addWidget(self.nav,1)
   self.remote_btn=QPushButton("Подключить Flathub");self.remote_btn.clicked.connect(self.enable_flathub);r.addWidget(self.remote_btn)
   full=QPushButton("Полный системный каталог");full.clicked.connect(lambda:self.launch(["plasma-discover"]));r.addWidget(full)
@@ -274,6 +278,7 @@ def main():
   w.apt_known={x[1] for x in APPS if x[1]};w.loaded_apt=True
   assert any(x["name"]=="Blender" for x in w.items("Графика","blender",0))
   assert len(w.items("Игры","",0))>3
+  assert len(w.items("Curto","",0))==4
   w.show();app.processEvents();w.render();app.processEvents()
   assert w.grab().save("/tmp/curto-store-preview.png")
   print("CURTO_STORE_UI_OK");return 0

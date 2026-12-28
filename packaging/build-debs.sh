@@ -1,0 +1,63 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+version=$(cat packaging/VERSION)
+export SOURCE_DATE_EPOCH=1798416000
+umask 022
+out=$(realpath -m "${1:-dist/packages}")
+mkdir -p "$out"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+start() { root="$tmp/$1"; mkdir -p "$root/DEBIAN"; }
+put() { install -D -m "$1" "$2" "$root/$3"; }
+finish() {
+  local name=$1 deps=$2 description=$3 migrate=${4:-no}
+  cat > "$root/DEBIAN/control" <<EOF
+Package: $name
+Version: $version
+Architecture: all
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: $deps
+Section: utils
+Priority: optional
+Description: $description
+EOF
+  if [[ "$migrate" == yes ]]; then
+    printf 'Breaks: curto-center (<< 0.7.0)\nReplaces: curto-center (<< 0.7.0)\n' >> "$root/DEBIAN/control"
+  fi
+  find "$root" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+  dpkg-deb --build --root-owner-group "$root" "$out/${name}_${version}_all.deb"
+}
+start curto-cli
+put 755 tools/curto.py usr/bin/curto
+put 644 tools/curto-completion usr/share/bash-completion/completions/curto
+put 644 tools/README.md usr/share/doc/curto-cli/commands.md
+put 755 center/curto-admin.sh usr/libexec/curto-admin
+put 644 center/org.curto.admin.policy usr/share/polkit-1/actions/org.curto.admin.policy
+for alias in curto-info curto-update curto-doctor curto-game; do ln -s curto "$root/usr/bin/$alias"; done
+install -d "$root/usr/share/curto-center"
+printf '%s\n' "$version" > "$root/usr/share/curto-center/version"
+finish curto-cli 'python3, sudo, apt, network-manager, pkexec, pciutils, usbutils' 'Curto command line and administrative helper' yes
+start curto-center
+put 755 center/curto-center.py usr/bin/curto-center
+put 644 center/curto-center.desktop usr/share/applications/curto-center.desktop
+put 644 center/curto-notify.desktop etc/xdg/autostart/curto-notify.desktop
+finish curto-center "curto-cli (= $version), python3, python3-pyqt5, gh, curl, krfb, krdc, konsole, plasma-discover, libnotify-bin, systemsettings" 'Curto settings, support and accounts'
+start curto-store
+put 755 store/curto-store.py usr/bin/curto-store
+put 644 store/curto-store.desktop usr/share/applications/curto-store.desktop
+finish curto-store 'python3, python3-pyqt5, packagekit-tools, flatpak, plasma-discover' 'Curto graphical application store' yes
+start curto-tools
+put 755 tools/curto-tools.py usr/bin/curto-tools
+put 644 tools/curto-tools.desktop usr/share/applications/curto-tools.desktop
+finish curto-tools "curto-cli (= $version), python3, python3-pyqt5, power-profiles-daemon, gamemode, mangohud, pavucontrol" 'Curto diagnostics and gaming tools' yes
+start curto-exe
+put 644 compat/engine.py usr/lib/curto-exe/engine.py
+put 755 compat/curto-exe.py usr/bin/curto-exe
+put 644 compat/curto-exe.desktop usr/share/applications/curto-exe.desktop
+put 644 compat/README.md usr/share/doc/curto-exe/README.md
+python3 compat/test_engine.py --output "$root/usr/share/curto-exe/examples"
+finish curto-exe 'python3, python3-pyqt5, desktop-file-utils' 'Experimental original PE32+ application interpreter' yes
+start curto-suite
+finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version)" 'Complete Curto application suite'
+(cd "$out" && sha256sum curto-*_"$version"_all.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)

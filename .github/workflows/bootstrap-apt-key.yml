@@ -1,0 +1,43 @@
+name: Create Curto APT signing key
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type CREATE to initialize the permanent key once
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: curto-apt-key
+  cancel-in-progress: false
+jobs:
+  initialize:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create key and store encrypted repository secrets
+        env:
+          GH_TOKEN: ${{ secrets.CURTO_BOOTSTRAP_TOKEN }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          [[ "$CONFIRM" == CREATE ]] || { echo 'Confirmation must be CREATE'; exit 1; }
+          [[ -n "$GH_TOKEN" ]] || { echo 'Add CURTO_BOOTSTRAP_TOKEN first'; exit 1; }
+          names=$(gh secret list --repo "$GITHUB_REPOSITORY" --json name --jq '.[].name')
+          if grep -Fxq CURTO_APT_SIGNING_KEY <<<"$names"; then
+            echo 'Signing key already exists; refusing to overwrite it.'
+            exit 1
+          fi
+          export GNUPGHOME=$(mktemp -d)
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent || true; rm -rf "$GNUPGHOME"' EXIT
+          pass=$(openssl rand -hex 32)
+          echo "::add-mask::$pass"
+          gpg --batch --pinentry-mode loopback --passphrase "$pass" --quick-generate-key 'Curto OS Archive <archive@curto.invalid>' rsa3072 sign 0
+          fp=$(gpg --list-secret-keys --with-colons | awk -F: '$1=="fpr"{print $10;exit}')
+          [[ "$fp" =~ ^[0-9A-F]{40}$ ]]
+          printf '%s' "$pass" | gh secret set CURTO_APT_SIGNING_PASSPHRASE --repo "$GITHUB_REPOSITORY"
+          gpg --batch --pinentry-mode loopback --passphrase "$pass" --armor --export-secret-keys "$fp" | gh secret set CURTO_APT_SIGNING_KEY --repo "$GITHUB_REPOSITORY"
+          printf 'Curto archive signing fingerprint: %s\n' "$fp" >> "$GITHUB_STEP_SUMMARY"
+          gh secret delete CURTO_BOOTSTRAP_TOKEN --repo "$GITHUB_REPOSITORY" || echo 'Delete the bootstrap secret manually.'
+          echo 'Revoke the one-time GitHub token now. APT publishing will start automatically.' >> "$GITHUB_STEP_SUMMARY"

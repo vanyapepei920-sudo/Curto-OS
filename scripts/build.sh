@@ -5,12 +5,12 @@ mkdir -p changes/{boot/grub,casper}
 sudo unsquashfs -no-progress -d rootfs media/casper/filesystem.squashfs
 sudo bash scripts/packages.sh rootfs
 sudo mv rootfs/usr/bin/{calamares,calamares.curto-real}
-bash center/build-deb.sh
-sudo install -Dm644 curto-center_0.6.0_all.deb rootfs/tmp/curto-center.deb
-sudo chroot rootfs dpkg -i /tmp/curto-center.deb
-sudo rm rootfs/tmp/curto-center.deb
+bash packaging/build-debs.sh
+sudo install -d rootfs/tmp/curto-packages
+sudo cp dist/packages/*.deb rootfs/tmp/curto-packages/
+sudo chroot rootfs /bin/bash -c 'dpkg -i /tmp/curto-packages/*.deb'
+sudo rm -rf rootfs/tmp/curto-packages
 printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' | sudo tee rootfs/etc/apt/apt.conf.d/20auto-upgrades
-sha256sum curto-center_0.6.0_all.deb > CURTO-DEB.sha256
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-center --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-store --self-test
 sudo chroot rootfs /usr/bin/curto --self-test
@@ -37,7 +37,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 0.6.0 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 0.7.0 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf

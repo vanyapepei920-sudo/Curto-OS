@@ -10,6 +10,12 @@
 
 Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired dark-blue theme.
 
+## Curto APT packages — 0.7.0 (next build)
+
+Six separately installable Debian packages: `curto-cli`, `curto-center`, `curto-store`, `curto-tools`, `curto-exe`, and the `curto-suite` metapackage. The store includes a Curto apps category. Existing applications can be upgraded from our signed APT archive after signing key initialization. See [APT setup and installation](packaging/README.md).
+
+The current download still points to the previous verified ISO until the new build passes.
+
 ## Curto EXE Lab & system improvements — 0.6.0
 
 - Independent experimental x86-64 PE32+ interpreter, no Wine or other compatibility runtime. Original demo EXEs, GUI and file association. Limited Win32 APIs; complex Windows apps and games are not supported. [Compatibility notes](compat/README.md).
@@ -43,7 +49,7 @@ Independent Ubuntu 24.04 LTS / Kubuntu remix for amd64. Original glass-inspired 
 - Graphical administrator authentication via PolicyKit using the local administrator password.
 - Automatic Ubuntu security updates, package updates through Discover and Curto release notifications. Curto-specific DEB updates require user approval.
 
-Existing Curto installations can install the new center DEB from the 0.6.0 release using their package manager after verifying CURTO-DEB.sha256.
+Existing Curto installations can migrate to the split packages by installing the complete suite; see the APT instructions above.
 
 ## Install
 Download **Curto-Liquid-amd64** from [Actions](https://github.com/vanyapepei920-sudo/Curto-OS/actions) or numbered ISO parts from [Releases](https://github.com/vanyapepei920-sudo/Curto-OS/releases). Verify SHA256SUMS; concatenate the parts in numerical order if needed. Write the image to a USB drive (erases that USB drive). Boot and launch Install Curto OS.

@@ -1,0 +1,63 @@
+name: Publish Curto APT packages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/**'
+      - 'center/**'
+      - 'store/**'
+      - 'tools/**'
+      - 'compat/**'
+      - '.github/workflows/apt.yml'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Create Curto APT signing key']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: curto-apt-publish
+  cancel-in-progress: false
+jobs:
+  packages:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    env:
+      HAS_KEY: ${{ secrets.CURTO_APT_SIGNING_KEY != '' && secrets.CURTO_APT_SIGNING_PASSPHRASE != '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build and verify six independent packages
+        run: |
+          bash packaging/build-debs.sh
+          for p in dist/packages/*.deb; do dpkg-deb --info "$p"; done
+      - name: Install suite and verify actual application commands
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./dist/packages/*.deb
+          curto --self-test
+          QT_QPA_PLATFORM=offscreen curto-store --self-test
+          QT_QPA_PLATFORM=offscreen curto-tools --self-test
+          QT_QPA_PLATFORM=offscreen curto-center --self-test
+          QT_QPA_PLATFORM=offscreen curto-exe --self-test
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Curto-DEB-Packages
+          path: dist/packages/
+          if-no-files-found: error
+      - name: Signing setup required
+        if: env.HAS_KEY != 'true'
+        run: echo 'Packages verified, but public APT publishing requires initial signing-key setup.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish signed APT repository
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.CURTO_APT_SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.CURTO_APT_SIGNING_PASSPHRASE }}
+        run: |
+          sudo apt-get install -y --no-install-recommends apt-utils
+          bash packaging/publish-apt.sh
