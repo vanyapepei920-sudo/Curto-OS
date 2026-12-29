@@ -6,7 +6,7 @@ from PyQt5.QtGui import QIcon,QPixmap
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QStackedWidget,QPushButton,QComboBox,QLineEdit,QRadioButton,QButtonGroup,QMessageBox,QScrollArea,QCheckBox)
 
 OPTIONS=[
- ("curto","CURTO (BETA)","Наша оболочка • X11, собственная панель и меню","Our desktop shell • X11, original dock and launcher",False),
+ ("curto","CURTO","Наша оболочка • бета • X11","Our desktop shell • beta • X11",False),
  ("liquid","LIQUID","Стекло, эффекты и гибкая настройка","Glass, effects and customization",False),
  ("kde","KDE PLASMA","Классический Plasma","Classic Plasma",False),
  ("xfce","XFCE LITE","Для слабых ПК","Lightweight desktop",False),
@@ -51,7 +51,7 @@ class Wizard(QWidget):
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(200);r=QVBoxLayout(rail);r.setContentsMargins(16,18,16,18);r.setSpacing(10)
   icon=QLabel();pm=QPixmap(str(ART/"logo.png"));icon.setPixmap(pm.scaled(66,66,Qt.KeepAspectRatio,Qt.SmoothTransformation));r.addWidget(icon)
   title=QLabel("CURTO OS");title.setObjectName("logo");r.addWidget(title)
-  version=QLabel("LIQUID / SETUP 1.1");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
+  version=QLabel("LIQUID / SETUP 1.1.1");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
   self.steps=[]
   for ru,en in [("Начало","Welcome"),("Сеть","Network"),("Рабочий стол","Desktop"),("Проверка","Review")]:
    l=QLabel();self.bind(l,ru,en);self.steps.append(l);r.addWidget(l)

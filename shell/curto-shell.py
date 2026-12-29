@@ -1,10 +1,10 @@
 #!/usr/bin/python3
-"""Curto Desktop: own desktop surface, dock and launcher; Openbox supplies WM."""
+"""Curto: own desktop surface, dock and launcher; Openbox supplies WM."""
 import os,sys,shutil,configparser
 from pathlib import Path
 from PyQt5.QtCore import Qt,QTimer,QProcess,QDateTime,QSize
 from PyQt5.QtGui import QIcon,QPixmap,QPainter,QLinearGradient,QColor
-from PyQt5.QtWidgets import QApplication,QWidget,QLabel,QPushButton,QHBoxLayout,QVBoxLayout,QGridLayout,QFrame,QDialog,QLineEdit,QListWidget,QListWidgetItem,QScrollArea,QMenu,QMessageBox
+from PyQt5.QtWidgets import QApplication,QWidget,QLabel,QPushButton,QHBoxLayout,QVBoxLayout,QGridLayout,QFrame,QDialog,QLineEdit,QListWidget,QListWidgetItem,QListView,QScrollArea,QMenu,QMessageBox
 STYLE="""
 QWidget{color:#eaf8ff;font-family:'DejaVu Sans',sans-serif;font-size:13px;}
 QFrame#dock,QDialog{background:#14253b;border:1px solid #486b8b;border-radius:16px;}
@@ -14,7 +14,7 @@ QLabel#muted{color:#adcae0;} QPushButton{background:#263e58;border:1px solid #4e
 QPushButton:hover{background:#37627f;} QPushButton:pressed{background:#65d9ee;color:#082037;}
 QPushButton#primary{background:#8ce4ef;color:#0a2335;font-weight:700;border:1px solid #b2f6ff;}
 QPushButton#desktopIcon{background:#17334b;border:1px solid #53718b;border-radius:13px;padding:10px 8px;text-align:left;}
-QLineEdit,QListWidget{background:#0d192b;border:1px solid #426383;border-radius:11px;padding:8px;} QListWidget::item{padding:9px;border-radius:6px;} QListWidget::item:selected{background:#325775;}
+QLineEdit,QListWidget{background:#0d192b;border:1px solid #426383;border-radius:11px;padding:8px;} QListWidget::item{padding:8px;border-radius:13px;border:1px solid transparent;} QListWidget::item:hover{background:#253e56;border-color:#446c8e;} QListWidget::item:selected{background:#325775;border-color:#70d7e8;}
 QScrollArea{background:transparent;border:0;} QScrollArea>QWidget>QWidget{background:transparent;} QMenu{background:#172a41;border:1px solid #4e6d8d;} QMenu::item{padding:9px 16px;} QMenu::item:selected{background:#315c7b;}
 QMessageBox{background:#17283e;}
 """
@@ -28,7 +28,7 @@ PINNED=[
 ]
 def launch(args):
     if not shutil.which(args[0]):
-        QMessageBox.warning(None,"Curto Desktop","Приложение не установлено.");return
+        QMessageBox.warning(None,"Curto","Приложение не установлено.");return
     QProcess.startDetached(args[0],args[1:])
 def app_entries():
     dirs=[Path(os.environ.get("XDG_DATA_HOME",str(Path.home()/".local/share")))]
@@ -80,17 +80,25 @@ class X11:
                 if name:rows.append((int(wid),str(name)[:160],int(wid)==active))
             except Exception:continue
         return rows
+    def workspaces(self):
+        n=self.prop(self.root,"_NET_NUMBER_OF_DESKTOPS",self.Xatom.CARDINAL);c=self.prop(self.root,"_NET_CURRENT_DESKTOP",self.Xatom.CARDINAL)
+        return (max(1,int(n[0])) if len(n) else 1,int(c[0]) if len(c) else 0)
+    def switch_workspace(self,index):
+        count,_=self.workspaces()
+        if not 0<=index<count:return
+        e=self.protocol.event.ClientMessage(window=self.root.id,client_type=self.atom("_NET_CURRENT_DESKTOP"),data=(32,[index,self.X.CurrentTime,0,0,0]))
+        self.root.send_event(e,event_mask=self.X.SubstructureRedirectMask|self.X.SubstructureNotifyMask);self.d.flush()
     def activate(self,ident):
         e=self.protocol.event.ClientMessage(window=ident,client_type=self.atom("_NET_ACTIVE_WINDOW"),data=(32,[2,self.X.CurrentTime,0,0,0]))
         self.root.send_event(e,event_mask=self.X.SubstructureRedirectMask|self.X.SubstructureNotifyMask);self.d.flush()
 class Desktop(QWidget):
     def __init__(self,screen):
         super().__init__(None,Qt.Window|Qt.FramelessWindowHint|Qt.WindowStaysOnBottomHint)
-        self.setAttribute(Qt.WA_X11NetWmWindowTypeDesktop);self.setWindowTitle("Curto Desktop")
+        self.setAttribute(Qt.WA_X11NetWmWindowTypeDesktop);self.setWindowTitle("Curto")
         self.setGeometry(screen.geometry())
         l=QVBoxLayout(self);l.setContentsMargins(40,38,40,90);l.setSpacing(12)
         title=QLabel("Curto");title.setStyleSheet("font-size:38px;font-weight:700;color:#eafaff;");l.addWidget(title)
-        line=QLabel("Desktop • Beta");line.setObjectName("muted");l.addWidget(line)
+        line=QLabel("Рабочий стол · бета");line.setObjectName("muted");l.addWidget(line)
         g=QGridLayout();g.setSpacing(10)
         for i,(name,icon,args) in enumerate(PINNED):
             btn=QPushButton(QIcon.fromTheme(icon),name);btn.setObjectName("desktopIcon");btn.setIconSize(QSize(26,26));btn.setFixedSize(145,53);btn.clicked.connect(lambda _,a=args:launch(a));g.addWidget(btn,i//2,i%2)
@@ -106,13 +114,13 @@ class Desktop(QWidget):
 class Launcher(QDialog):
     def __init__(self,parent):
         super().__init__(parent,Qt.Window|Qt.FramelessWindowHint|Qt.WindowStaysOnTopHint)
-        self.setWindowTitle("Curto Launcher");self.resize(440,505)
+        self.setWindowTitle("Curto — Приложения");self.resize(510,530)
         l=QVBoxLayout(self);l.setContentsMargins(16,16,16,16);l.setSpacing(12)
-        title=QLabel("Приложения");title.setObjectName("brand");l.addWidget(title)
+        header=QHBoxLayout();title=QLabel("Приложения");title.setObjectName("brand");header.addWidget(title);header.addStretch();close=QPushButton("×");close.setFixedWidth(40);close.clicked.connect(self.hide);header.addWidget(close);l.addLayout(header)
         self.search=QLineEdit();self.search.setPlaceholderText("Поиск приложений");l.addWidget(self.search)
-        self.list=QListWidget();self.list.setIconSize(QSize(24,24));l.addWidget(self.list,1)
+        self.list=QListWidget();self.list.setViewMode(QListView.IconMode);self.list.setResizeMode(QListView.Adjust);self.list.setMovement(QListView.Static);self.list.setWrapping(True);self.list.setWordWrap(True);self.list.setGridSize(QSize(112,92));self.list.setIconSize(QSize(40,40));self.list.setSpacing(3);l.addWidget(self.list,1)
+        self.count=QLabel("");self.count.setObjectName("muted");l.addWidget(self.count)
         self.search.textChanged.connect(self.render);self.search.returnPressed.connect(self.open_selected);self.list.itemActivated.connect(lambda _:self.open_selected())
-        close=QPushButton("Закрыть");close.clicked.connect(self.hide);l.addWidget(close)
         self.entries=[]
     def refresh(self):
         self.entries=app_entries();self.search.clear();self.render("");self.search.setFocus()
@@ -121,6 +129,7 @@ class Launcher(QDialog):
         for name,icon,path,desc in self.entries:
             if q.casefold() not in (name+" "+desc+" "+Path(path).name).casefold():continue
             item=QListWidgetItem(QIcon.fromTheme(icon),name);item.setData(Qt.UserRole,path);self.list.addItem(item)
+        self.count.setText("Приложений: "+str(self.list.count()))
         if self.list.count():self.list.setCurrentRow(0)
     def open_selected(self):
         item=self.list.currentItem()
@@ -136,7 +145,8 @@ class Dock(QWidget):
             btn=QPushButton(QIcon.fromTheme(icon),"");btn.setToolTip(name);btn.setIconSize(QSize(22,22));btn.setFixedWidth(40);btn.clicked.connect(lambda _,a=args:launch(a));l.addWidget(btn)
         self.task_scroll=QScrollArea();self.task_scroll.setWidgetResizable(True);self.task_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded);self.task_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         host=QWidget();self.tasks_layout=QHBoxLayout(host);self.tasks_layout.setContentsMargins(0,0,0,0);self.tasks_layout.setSpacing(5);self.task_scroll.setWidget(host);l.addWidget(self.task_scroll,1)
-        net=QPushButton("Сеть");net.clicked.connect(lambda:launch(["nm-connection-editor"]));l.addWidget(net)
+        self.workspace=QPushButton("1/1");self.workspace.setToolTip("Переключение рабочих столов");self.workspace.clicked.connect(self.workspace_menu);l.addWidget(self.workspace)
+        net=QPushButton("Управление");net.clicked.connect(self.quick_menu);l.addWidget(net)
         self.clock=QLabel();self.clock.setAlignment(Qt.AlignCenter);l.addWidget(self.clock)
         power=QPushButton("⏻");power.clicked.connect(self.power_menu);l.addWidget(power)
         self.launcher=Launcher(self);self.reposition()
@@ -152,7 +162,9 @@ class Dock(QWidget):
     def tick(self):
         self.clock.setText(QDateTime.currentDateTime().toString("HH:mm"))
         if not self.x11:return
-        try:rows=self.x11.tasks()
+        try:
+            count,current=self.x11.workspaces();self.workspace.setText(f"{current+1}/{count}")
+            rows=self.x11.tasks()
         except Exception:return
         if rows==self.last:return
         self.last=rows
@@ -164,25 +176,39 @@ class Dock(QWidget):
             if active:btn.setStyleSheet("background:#3d6c88;border-color:#94eaff;")
             btn.clicked.connect(lambda _,w=wid:self.x11.activate(w));self.tasks_layout.addWidget(btn)
         self.tasks_layout.addStretch()
+    def workspace_menu(self):
+        if not self.x11:return
+        try:count,current=self.x11.workspaces()
+        except Exception:return
+        menu=QMenu(self)
+        for i in range(count):
+            a=menu.addAction("Рабочий стол "+str(i+1));a.setCheckable(True);a.setChecked(i==current)
+            a.triggered.connect(lambda _,index=i:self.x11.switch_workspace(index))
+        menu.exec_(self.workspace.mapToGlobal(self.workspace.rect().topLeft()))
+    def quick_menu(self):
+        m=QMenu(self)
+        for name,args in (("Wi-Fi и сети",["nm-connection-editor"]),("Curto VPN",["curto-vpn"]),("Настройки системы",["curto-center"]),("Диагностика",["curto-repair"]),("Применить курсор Curto",["curto-cursor-apply"])):
+            a=m.addAction(name);a.triggered.connect(lambda _,v=args:launch(v))
+        m.exec_(self.mapToGlobal(self.rect().topRight()))
     def power_menu(self):
         m=QMenu(self)
         for title,action in (("Завершить сеанс","logout"),("Перезагрузить","reboot"),("Выключить","poweroff")):
             a=m.addAction(title);a.triggered.connect(lambda _,t=title,k=action:self.power_action(t,k))
         m.exec_(self.mapToGlobal(self.rect().topRight()))
     def power_action(self,title,action):
-        if QMessageBox.question(self,"Curto Desktop",title+"?",QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
+        if QMessageBox.question(self,"Curto",title+"?",QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
         if action=="logout":QApplication.instance().quit()
         else:launch(["systemctl",action])
 def main():
-    app=QApplication(sys.argv);app.setQuitOnLastWindowClosed(False);app.setStyleSheet(STYLE);app.setApplicationName("Curto Desktop")
+    app=QApplication(sys.argv);app.setQuitOnLastWindowClosed(False);app.setStyleSheet(STYLE);app.setApplicationName("Curto")
     test="--self-test" in sys.argv
     screen=app.primaryScreen()
     if not screen:return 1
     try:x=None if test else X11()
-    except Exception:QMessageBox.critical(None,"Curto Desktop","Требуется сеанс X11.");return 1
+    except Exception:QMessageBox.critical(None,"Curto","Требуется сеанс X11.");return 1
     desktop=Desktop(screen);dock=Dock(screen,x);desktop.show();desktop.lower();dock.show();dock.reposition()
     screen.geometryChanged.connect(lambda _: (desktop.setGeometry(screen.geometry()),dock.reposition()))
     if test:
-        app.processEvents();dock.launcher.refresh();assert any("Curto" in row[0] for row in dock.launcher.entries);assert desktop.grab().save("/tmp/curto-shell-preview.png");assert dock.grab().save("/tmp/curto-dock-preview.png");print("CURTO_SHELL_UI_OK");return 0
+        app.processEvents();dock.launcher.refresh();assert any("Curto" in row[0] for row in dock.launcher.entries);assert desktop.grab().save("/tmp/curto-shell-preview.png");assert dock.grab().save("/tmp/curto-dock-preview.png");dock.launcher.show();app.processEvents();assert dock.launcher.grab().save("/tmp/curto-launcher-preview.png");print("CURTO_SHELL_UI_OK");return 0
     return app.exec_()
 if __name__=="__main__":sys.exit(main())

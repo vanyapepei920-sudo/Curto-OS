@@ -5,7 +5,7 @@ from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QScrollArea,QListWidget,QPushButton,QLineEdit,QComboBox,QMessageBox,QProgressBar,QTextEdit)
 # name, APT package, Flatpak app ID, category, description, icon
 APPS=[
- ("Curto Desktop Beta","curto-shell","","Curto","Собственная графическая оболочка Curto","preferences-desktop"),
+ ("Curto","curto-shell","","Curto","Собственная графическая оболочка Curto","preferences-desktop"),
  ("Curto Liquid Cursor","curto-cursor","","Curto","Фирменная тема курсоров","preferences-desktop-mouse"),
  ("Curto Recovery","curto-diagnostics","","Curto","Локальная диагностика и восстановление системы","utilities-system-monitor"),
  ("Curto VPN","curto-vpn","","Curto","VPN, Xray и импорт конфигураций провайдера","network-vpn"),
@@ -81,7 +81,7 @@ class Store(QWidget):
   outer=QHBoxLayout(self);outer.setContentsMargins(17,17,17,17);outer.setSpacing(15)
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(190);r=QVBoxLayout(rail);r.setContentsMargins(12,18,12,14);r.setSpacing(12)
   brand=QLabel("CURTO STORE");brand.setObjectName("brand");r.addWidget(brand)
-  small=QLabel("Liquid 1.1");small.setObjectName("muted");r.addWidget(small)
+  small=QLabel("Liquid 1.1.1");small.setObjectName("muted");r.addWidget(small)
   self.nav=QListWidget();self.nav.addItems(CATEGORIES);r.addWidget(self.nav,1)
   self.remote_btn=QPushButton("Подключить Flathub");self.remote_btn.clicked.connect(self.enable_flathub);r.addWidget(self.remote_btn)
   full=QPushButton("Полный системный каталог");full.clicked.connect(lambda:self.launch(["plasma-discover"]));r.addWidget(full)

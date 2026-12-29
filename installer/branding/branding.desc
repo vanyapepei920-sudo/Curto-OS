@@ -9,7 +9,7 @@ navigation: widget
 strings:
   productName: "Curto OS"
   shortProductName: "Curto"
-  version: "1.1.0"
+  version: "1.1.1"
   shortVersion: "1.1"
   versionedName: "Curto OS Liquid 1.1"
   shortVersionedName: "Curto Liquid 1.1"

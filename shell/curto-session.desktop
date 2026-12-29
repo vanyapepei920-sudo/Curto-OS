@@ -1,7 +1,8 @@
 [Desktop Entry]
-Name=Curto (Beta)
-Name[ru]=Curto (бета)
-Comment=Original Curto desktop shell on X11
+Name=Curto
+Name[ru]=Curto
+Comment=Original Curto desktop shell on X11 (beta)
+Comment[ru]=Собственная оболочка Curto (бета)
 Exec=/usr/bin/curto-session
 TryExec=/usr/bin/curto-session
 Type=Application
