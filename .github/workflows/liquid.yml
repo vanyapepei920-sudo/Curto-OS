@@ -32,7 +32,7 @@ jobs:
       - name: Dependencies and verified Kubuntu base
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends squashfs-tools xorriso qemu-system-x86 ovmf acl librsvg2-bin
+          sudo apt-get install -y --no-install-recommends squashfs-tools xorriso qemu-system-x86 ovmf acl librsvg2-bin xcursorgen
           curl -fL --retry 4 -o upstream.iso https://cdimage.ubuntu.com/kubuntu/releases/24.04/release/kubuntu-24.04.5-desktop-amd64.iso
           echo 'ae59e59c54337bcd8f8e60825b4a3f58797121ae0e89855524ffc92b8075c1d6  upstream.iso' | sha256sum -c
           mkdir media

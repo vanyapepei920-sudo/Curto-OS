@@ -81,6 +81,13 @@ put 644 diagnostics/curto-portal.desktop usr/share/applications/curto-portal.des
 put 644 diagnostics/README.md usr/share/doc/curto-diagnostics/README.md
 for script in postinst prerm postrm; do put 755 "diagnostics/$script" "DEBIAN/$script"; done
 finish curto-diagnostics 'python3, python3-pyqt5, pkexec, init-system-helpers, systemd, desktop-file-utils, xdg-utils' 'Local read-only diagnosis and authenticated repair'
+start curto-cursor
+python3 cursor/build-theme.py "$root/usr/share/icons/CurtoLiquid"
+put 755 cursor/apply.sh usr/bin/curto-cursor-apply
+put 644 cursor/curto-cursor.desktop usr/share/applications/curto-cursor.desktop
+put 644 cursor/curto-cursor-init.desktop etc/xdg/autostart/curto-cursor-init.desktop
+put 644 cursor/README.md usr/share/doc/curto-cursor/README.md
+finish curto-cursor 'desktop-file-utils' 'Original Curto Liquid Xcursor theme'
 start curto-suite
-finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version), curto-diagnostics (= $version)" 'Complete Curto application suite'
+finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version), curto-diagnostics (= $version), curto-cursor (= $version)" 'Complete Curto application suite'
 (cd "$out" && sha256sum curto-*_"$version"_*.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)

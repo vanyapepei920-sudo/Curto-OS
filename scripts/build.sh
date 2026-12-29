@@ -10,6 +10,10 @@ sudo install -d rootfs/tmp/curto-packages
 sudo cp dist/packages/*.deb rootfs/tmp/curto-packages/
 sudo chroot rootfs /bin/bash -c 'dpkg -i /tmp/curto-packages/*.deb'
 sudo rm -rf rootfs/tmp/curto-packages
+sudo install -Dm644 /dev/null rootfs/etc/skel/.config/curto-cursor-initialize
+sudo install -d rootfs/etc/skel/.icons/default
+printf '[Icon Theme]\nInherits=CurtoLiquid\n' | sudo tee rootfs/etc/skel/.icons/default/index.theme
+sudo test -s rootfs/usr/share/icons/CurtoLiquid/cursors/left_ptr
 # Pin the existing permanent project archive key. Never trust a substituted key.
 key=$(mktemp)
 curl --proto '=https' -fLsS --retry 3 https://raw.githubusercontent.com/vanyapepei920-sudo/Curto-OS/apt-repository/curto-archive-keyring.gpg -o "$key"
@@ -30,6 +34,7 @@ sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-repair --self-te
 sudo chroot rootfs /usr/bin/curto-exe --run /usr/share/curto-exe/examples/message-box.exe
 sudo chroot rootfs update-desktop-database /usr/share/applications
 mkdir -p installer-previews
+sudo cp rootfs/usr/share/icons/CurtoLiquid/preview.png installer-previews/curto-cursor.png
 sudo cp rootfs/tmp/curto-store-preview.png installer-previews/
 sudo rm rootfs/tmp/curto-store-preview.png
 sudo cp rootfs/tmp/curto-tools-preview.png installer-previews/
@@ -52,7 +57,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 1.0.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 1.0.1\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf
@@ -70,7 +75,7 @@ sudo chroot rootfs /usr/local/sbin/curto-configure liquid on
 sudo test ! -e rootfs/etc/curto/diagnostics-disabled
 sudo test -L rootfs/etc/systemd/system/multi-user.target.wants/curto-diagnostics.service
 sudo grep -q '^Session=/usr/share/.*plasma.desktop$' rootfs/var/lib/sddm/state.conf
-printf 'Curto OS Liquid 1.0.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 1.0.1\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo install -Dm755 desktop/live-check.sh rootfs/usr/local/sbin/curto-live-check
 sudo install -Dm644 desktop/live-check.service rootfs/etc/systemd/system/curto-live-check.service
 sudo mkdir -p rootfs/etc/systemd/system/multi-user.target.wants

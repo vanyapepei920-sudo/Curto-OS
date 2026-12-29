@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Liquid cursor initialization
+Exec=curto-cursor-apply --initialize
+NoDisplay=true
+Terminal=false
+X-GNOME-Autostart-enabled=true

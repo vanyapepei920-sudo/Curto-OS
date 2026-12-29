@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Curto Liquid Cursor
+Name[ru]=Курсор Curto Liquid
+Comment=Apply the original Curto Liquid pointer theme
+Exec=curto-cursor-apply
+Icon=preferences-desktop-mouse
+Terminal=false
+Categories=Settings;DesktopSettings;

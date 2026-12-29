@@ -8,7 +8,7 @@ from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QLineEdit,Q
 REPO="vanyapepei920-sudo/Curto-OS"
 BASE="https://github.com/"+REPO
 API="https://api.github.com/repos/"+REPO+"/releases?per_page=30"
-VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "1.0.0"
+VERSION=Path("/usr/share/curto-center/version").read_text().strip() if Path("/usr/share/curto-center/version").exists() else "1.0.1"
 
 def openurl(url):
     return QDesktopServices.openUrl(QUrl(url))
@@ -320,7 +320,7 @@ def main():
         w=Center();assert w.stack.count()==4
         assert version("liquid-0.2.1-123-1")== (0,2,1)
         assert version("curto-0.5")==None
-        assert version("liquid-1.0.0")== (1,0,0)
+        assert version("liquid-1.0.1")== (1,0,1)
         print("CURTO_CENTER_OK");return 0
     if "--check-only" in sys.argv:
         try:

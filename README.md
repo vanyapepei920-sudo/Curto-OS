@@ -12,6 +12,10 @@
 
 Curto OS — независимый Linux-дистрибутив на базе Ubuntu 24.04 LTS / Kubuntu, amd64, с собственным оформлением Liquid и набором системных приложений. / Independent Ubuntu-based Linux distribution for x86-64 computers.
 
+## Curto Liquid Cursor — 1.0.1
+
+Original ice-glass cursor theme with cyan trim, multiple sizes and animated busy states. Available through the signed APT repository as `curto-cursor` after publication. [Documentation](cursor/README.md).
+
 ## Возможности / Features
 
 - Liquid, KDE Plasma, Xfce, GNOME и Cinnamon; Wi-Fi в графическом установщике.
