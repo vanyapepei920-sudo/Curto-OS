@@ -4,37 +4,37 @@ Hash: SHA512
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Tue, 29 Dec 2026 14:12:39 +0000
+Date: Tue, 29 Dec 2026 14:16:13 +0000
 Label: CurtoOS
 Origin: CurtoOS
 Suite: stable
 MD5Sum:
- c1620fbf63df54e60af39b995afd534e            32502 main/binary-amd64/Packages
- ace22df858361544b6b7f81f807f271f             9596 main/binary-amd64/Packages.gz
- 9b9c1cd62d8ac7736eba30244fa1f76a             8356 main/binary-amd64/Packages.xz
+ e86a4f48690bfd922d1e91637233380d            39395 main/binary-amd64/Packages
+ 2b8693ea1d723c31e97a6784fc49fb6b            11413 main/binary-amd64/Packages.gz
+ 66e84713d6561cce352d7e265ca524fa             9884 main/binary-amd64/Packages.xz
 SHA1:
- 0cd6560a22d04fefafaf10fd17ca45930c0cfd9d            32502 main/binary-amd64/Packages
- aa80c6dba5ec2c537271f4b32101280621ec4e8e             9596 main/binary-amd64/Packages.gz
- e2dcc4444c29524158268b7607b2e93c1f780434             8356 main/binary-amd64/Packages.xz
+ 5b9e797841671a9a3cfb92e5e1fb038691bf0d21            39395 main/binary-amd64/Packages
+ 81175c5b1fd25e8f02b611ffc96f1a83472eacef            11413 main/binary-amd64/Packages.gz
+ c44f2ce316a0c0fc7a1c2a7eae9018e7e23cbcb2             9884 main/binary-amd64/Packages.xz
 SHA256:
- 1d7e3755937b105af1ebc601198daea77f6230c56d0d7a0ad3b57edc384ab5df            32502 main/binary-amd64/Packages
- c526b79eeef7d0d81cad84a9d8b6a31574d67abfea578b5195715276336c5bd7             9596 main/binary-amd64/Packages.gz
- 7e7b1a46337d615e52f3f996f2670704ee9de85d53090f646c96a0f167694408             8356 main/binary-amd64/Packages.xz
+ 872ddd0b1d7067e9b51e9ed70ad3b7d97439ba42285584e27ca8988e2ced9afe            39395 main/binary-amd64/Packages
+ 7a6a54eb3986fcf67018fe4bb32c452475c94a1a54b05777c9b0a5966b7ff377            11413 main/binary-amd64/Packages.gz
+ 6e6e93c0732648914be5b345481fc9de1a7307414d8b12db8da3af30cb4ddebc             9884 main/binary-amd64/Packages.xz
 SHA512:
- 47727095a69c35d60f6d6817c88d9a715d180c12a1054d18ca349b1ceb0d07e7ed7fc257536f2abcbfd70429539b41196f239e69dfa1acb73042fedafd3bbc9f            32502 main/binary-amd64/Packages
- 93a8b82ac3cf5053c7c05ed987b6ac3c4ba382f29eb4960b0a1e3c78c181e06fbe9c61887f97a07c342b53b585cadf5c871916e620046c50c8e46cc70ab5fa06             9596 main/binary-amd64/Packages.gz
- c4bc1c489669bb32ef1bad8934c958b3ed5480fc59b1555618234acf8f64d44ea7b55fef0a4fd99b9589b0574c8430205acb0c854bfc7d7994be7beb7a0c033b             8356 main/binary-amd64/Packages.xz
+ a2ff4f89cd19b0974a66e2c0f666ed08e6f308af3a68a5a5cac484b7fc057b2aef979e19cc11fe9aaa13e6f6533c948c90f9e45b51b964187fc4a34a86b13136            39395 main/binary-amd64/Packages
+ 4daffda9a4e3f6c10d06d1a5474f0ac5087479aca358b77b0dc84701d6b326ece8e0ba1e6ae51b63c40dae54a7272fe924b8f9965cc8bf356878734d42f00528            11413 main/binary-amd64/Packages.gz
+ ce688e28c19ee119ce9f37acd59dd419f9c28f8c6df65de7ac5e7d1803f7ce42aaf0bc54368d5367a831d17c4881d6b8d023bcabd77ec735b196cff481a63b29             9884 main/binary-amd64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iQGzBAEBCgAdFiEEH0wOv2PB14VcCAJ8w5FpEKjd3v0FAmszv9cACgkQw5FpEKjd
-3v3wzgv+IMrMlo90djzX1JGaTnHwlU0cYERvAtWm7CVP/FXzN0QAZgcp9dYNVOfE
-k5uWcp50dl7JJb32tZa34dV3QszkPhpbC8uFLYHLCkiEFsHOpZSV1mJGm9vbN4IS
-h+yWuUKYRYyQwGDYeQ4NaLy/+A7P2jY3zqtR9o8EOalq6lMeCXzIZT97dZtarfDJ
-WBpIqb1OmKq0ki/LEjR0JT0hfIpH/UITaYQUV+oo+LV1hJniruntBjFjyuWBl3gT
-ecg3yPf9NCmmwaLxNNbVMMKZfWy0hcCeqvW19qyta7bUKa0HyvOPsjv5J6jEh+zl
-tzWZecSkmqReQG1EtyZv6rnyPGfxJtr9HzF1KbT+h3Wb3cj+nlCNb8ge5AsGX8aG
-MM2yFbhSNj/jImD0fI7cWSQgtemiIGZS0A9oR0FG4Z0Ss/uDXRCk1aY207j3qvvj
-b5qgJFwf4s6Wpna6GE9b+ZDXupuYc55GDv2vMymbOOVsJl6plUhuqsIprKPFNESC
-dHW/9X8V
-=mmsK
+iQGzBAEBCgAdFiEEH0wOv2PB14VcCAJ8w5FpEKjd3v0FAmszwK0ACgkQw5FpEKjd
+3v19IAv/WXD3arfQgTKtoOQykQiW/j3SqBN50X/mfY3Casfh2sCJa9fwtxuY1TGm
+tDPx4zYuF18dxUgsLjUSdMPbFY3z8AGh53v2yQ9WCo5sbTIlEZDkGb2BcI7wxJE3
+cOhVlsC8NUXKuxVbpn53IGdCQVsNTYaCOJrTsgkxZbLhaKGHqSn6pRsKA7CqDBas
+cOsa7kPdPJo5tipr3wYSRGp4Bc2zIgVOsL+4yXJkDSvfUnvjBznuxP1ZtQiyV9cM
+Mthdn/OZFoKVTL4q0iEb3sUZ19D5+RfCeNXtuWz8mr3KrmbraAbbUqPjgcfvIfXD
+vy1FYHY0bCMJv6Ms1UCRd1QQH9XdiVQ1Xrc/olYcknabBhnVUjJRk0y/FhOdCeoz
+A8thhXy7BOcSmAZ0BMLDnPvbVJdGNP2X4DN49RnA59GfjyhR/obY9N83zBQ1IhGs
+YTfPCHFrIozrrysJ9bv/0o5qtKNm0HBPAPZH/fKVhWDR4C0doIA68syLhoR5+jAV
+pc4rN2mP
+=ItcN
 -----END PGP SIGNATURE-----
