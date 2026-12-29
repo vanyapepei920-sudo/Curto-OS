@@ -52,7 +52,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 0.9.1 Preview\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 1.0.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf
@@ -62,6 +62,16 @@ timeout: 3600
 script:
   - "/usr/local/sbin/curto-configure liquid on"
 EOF
+# Exercise actual offline target configuration with both diagnostic preferences.
+sudo chroot rootfs /usr/local/sbin/curto-configure liquid off
+sudo test -f rootfs/etc/curto/diagnostics-disabled
+sudo test ! -L rootfs/etc/systemd/system/multi-user.target.wants/curto-diagnostics.service
+sudo chroot rootfs /usr/local/sbin/curto-configure liquid on
+sudo test ! -e rootfs/etc/curto/diagnostics-disabled
+sudo test -L rootfs/etc/systemd/system/multi-user.target.wants/curto-diagnostics.service
+sudo grep -q '^Session=/usr/share/.*plasma.desktop$' rootfs/var/lib/sddm/state.conf
+printf 'Curto OS Liquid 1.0.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+sudo install -Dm755 desktop/live-check.sh rootfs/usr/local/sbin/curto-live-check
 sudo install -Dm644 desktop/live-check.service rootfs/etc/systemd/system/curto-live-check.service
 sudo mkdir -p rootfs/etc/systemd/system/multi-user.target.wants
 sudo ln -s ../curto-live-check.service rootfs/etc/systemd/system/multi-user.target.wants/curto-live-check.service

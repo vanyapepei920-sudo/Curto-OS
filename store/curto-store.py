@@ -79,7 +79,7 @@ class Store(QWidget):
   outer=QHBoxLayout(self);outer.setContentsMargins(17,17,17,17);outer.setSpacing(15)
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(190);r=QVBoxLayout(rail);r.setContentsMargins(12,18,12,14);r.setSpacing(12)
   brand=QLabel("CURTO STORE");brand.setObjectName("brand");r.addWidget(brand)
-  small=QLabel("Liquid 0.9");small.setObjectName("muted");r.addWidget(small)
+  small=QLabel("Liquid 1.0");small.setObjectName("muted");r.addWidget(small)
   self.nav=QListWidget();self.nav.addItems(CATEGORIES);r.addWidget(self.nav,1)
   self.remote_btn=QPushButton("Подключить Flathub");self.remote_btn.clicked.connect(self.enable_flathub);r.addWidget(self.remote_btn)
   full=QPushButton("Полный системный каталог");full.clicked.connect(lambda:self.launch(["plasma-discover"]));r.addWidget(full)

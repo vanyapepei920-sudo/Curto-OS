@@ -40,8 +40,6 @@ class Wizard(QWidget):
   QComboBox,QLineEdit {background:#0e172c;color:#eef6ff;border:1px solid #48668b;border-radius:9px;padding:9px;}
   QComboBox QAbstractItemView {background:#14263f;selection-background-color:#37618b;color:#fff;}
   QRadioButton,QCheckBox {font-weight:600;spacing:9px;}
-  QCheckBox::indicator {width:18px;height:18px;border:2px solid #6889b2;border-radius:4px;background:#13203b;}
-  QCheckBox::indicator:checked {background:#65d9ee;border:3px solid #c1f9ff;}
   QRadioButton::indicator {width:18px;height:18px;border:2px solid #6889b2;border-radius:10px;background:#13203b;}
   QRadioButton::indicator:checked {background:#64d9ee;border:2px solid #b5f6ff;}
   QScrollArea {border:0;background:transparent;}
@@ -52,7 +50,7 @@ class Wizard(QWidget):
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(200);r=QVBoxLayout(rail);r.setContentsMargins(16,18,16,18);r.setSpacing(10)
   icon=QLabel();pm=QPixmap(str(ART/"logo.png"));icon.setPixmap(pm.scaled(66,66,Qt.KeepAspectRatio,Qt.SmoothTransformation));r.addWidget(icon)
   title=QLabel("CURTO OS");title.setObjectName("logo");r.addWidget(title)
-  version=QLabel("LIQUID / SETUP 0.9.1");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
+  version=QLabel("LIQUID / SETUP 1.0");version.setObjectName("muted");r.addWidget(version);r.addSpacing(15)
   self.steps=[]
   for ru,en in [("Начало","Welcome"),("Сеть","Network"),("Рабочий стол","Desktop"),("Проверка","Review")]:
    l=QLabel();self.bind(l,ru,en);self.steps.append(l);r.addWidget(l)
