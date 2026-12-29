@@ -58,6 +58,21 @@ SHA256: 81568452e6414f8b1375d14023a29aac3fe9c11cd6e939b186fd02b40f8a27fe
 SHA512: 0a151c8d65f92be2089e25775a0dd43bef3f0a0f528b0acc44bf3b4a33901ac29ede74c23435b2077ccf850d513396964faa18e84340ac0215122fe9e0799455
 Description: Curto settings, support and accounts
 
+Package: curto-center
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: curto-cli (= 1.0.0), python3, python3-pyqt5, gh, curl, krfb, krdc, konsole, plasma-discover, libnotify-bin, systemsettings
+Filename: pool/main/curto-center_1.0.0_all.deb
+Size: 8846
+MD5sum: f2a799743045b76572a8f12a1431442c
+SHA1: 82b993625b17654f65a35d4339d6e45b5495c836
+SHA256: 6db0b20c6bd2a9631161ef7fd2f04187592cf46b484acf1cd33aacf8bed537c3
+SHA512: 44109e4fd5c0d66282c70687f0eecd6970210e26627ea1f3f43545c3489b18982acc14200b787573aa23dc0b168e8ff5d521ff9c191a38afdfc4f5b6110c3a40
+Description: Curto settings, support and accounts
+
 Package: curto-cli
 Architecture: all
 Version: 0.7.0
@@ -126,6 +141,23 @@ SHA256: 522777f61de2490d05352a9ab5a0a827681bff90ded94c9d1bf9eea95f1482db
 SHA512: 81baf7dd2b1dadadf15eda0fe17f46d27e317d6258ecf1657d555662a81f5aa88e0e3d4ea86ebe61ab71b4a12fd14531cd2e2da5df1893e91ad6f0a009ecfa6a
 Description: Curto command line and administrative helper
 
+Package: curto-cli
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: python3, sudo, apt, network-manager, pkexec, pciutils, usbutils
+Breaks: curto-center (<< 0.7.0)
+Replaces: curto-center (<< 0.7.0)
+Filename: pool/main/curto-cli_1.0.0_all.deb
+Size: 5826
+MD5sum: a13e999e0fa59404622937bc64224ce8
+SHA1: e3cf4ede636a3ae3fbe85bb258303df68dc172b7
+SHA256: 245e3304bb88bc3c1e2de7d3d83dad2e13c08673b6edd6750910d020afdfd652
+SHA512: 8df0b13c0502828134952d163c6714201389317e7e970cd4890b5b5246a8c2e0fb86e7ca10345fb0f956b9c7a416630ee5bd853fa74d71b1a8f1674b1ae0cb1e
+Description: Curto command line and administrative helper
+
 Package: curto-diagnostics
 Architecture: all
 Version: 0.9.0
@@ -154,6 +186,21 @@ MD5sum: 082de7913f46e783b81618db0df1f7c5
 SHA1: 82a57b85abdd7255f0bffd2c39908cd1a8b639fb
 SHA256: 75dc8345bbf275f4dbdca94e49fcd8e8211c5bc595fb822977b1e78ae863e798
 SHA512: c9a6cbdac6744eb04bfd8fb372b687bbe8679f00ca78b5471396cf61cd7386008cd68d326870070e0deb3e0635dd0b8080387204c1db257593f5fac20a13db31
+Description: Local read-only diagnosis and authenticated repair
+
+Package: curto-diagnostics
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: python3, python3-pyqt5, pkexec, init-system-helpers, systemd, desktop-file-utils, xdg-utils
+Filename: pool/main/curto-diagnostics_1.0.0_all.deb
+Size: 9052
+MD5sum: 79a465c1afd4035c6620ee384488336a
+SHA1: d06b581a6e169310e28719f11f6028969e1a7127
+SHA256: de361269747a9799f10c513d66655622a203d435c25a8184aa5f3f8eda59e2ca
+SHA512: 4f6d9bcebab45296528a72b8ba19d9f987c948bf6f0b785846454462b66a212d0159556b5216fff843615643a9a965efde1edb97063d8c706c6f31e048b8e865
 Description: Local read-only diagnosis and authenticated repair
 
 Package: curto-exe
@@ -224,6 +271,23 @@ SHA256: 894e4ec773bad4054825536bad21d70e64bceacb5efaeba2dc07ebb995631d72
 SHA512: 17192b7cc824e81788feafb8fd0efe8112e2210304d3888634bc064a0067bf560896ffcd5588e129a2f21639fcff02d1521327eceb7b483d8f60e96cd6f1e9b4
 Description: Experimental original PE32+ application interpreter
 
+Package: curto-exe
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: python3, python3-pyqt5, desktop-file-utils
+Breaks: curto-center (<< 0.7.0)
+Replaces: curto-center (<< 0.7.0)
+Filename: pool/main/curto-exe_1.0.0_all.deb
+Size: 9828
+MD5sum: 883ade14fb8817aebe071de0fa1d6364
+SHA1: 4ec89b8fefee26649af633d96c81aa15a4d82fa3
+SHA256: bd56d3a0383deee443bd5eac35222be17f7c5377f9af660a685c0e3337646d33
+SHA512: fb3e32e6d07d4fa40ae407a01593b86758d657a95ac65cbded7c1a6faa2d4a2f8880c191242bf5578e093107c3d7fd67a94ec532d8b4a10f7d1301c37a4914fb
+Description: Experimental original PE32+ application interpreter
+
 Package: curto-store
 Architecture: all
 Version: 0.7.0
@@ -292,6 +356,23 @@ SHA256: 4a6452c0872b424befa7a22bded92cdc4eeff82a8374951c1623729b6fdcc341
 SHA512: 8129fe855561565794c57da08d1a9cf277a4d4099252d3cd8947df49943f3a8918af2774cc9b8d7a6fa65d1cfdd4abbc402b23909af6d3d84d066165d99da468
 Description: Curto graphical application store
 
+Package: curto-store
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: python3, python3-pyqt5, packagekit-tools, flatpak, plasma-discover
+Breaks: curto-center (<< 0.7.0)
+Replaces: curto-center (<< 0.7.0)
+Filename: pool/main/curto-store_1.0.0_all.deb
+Size: 8858
+MD5sum: dba37dd91486f2a7a474144f6770b1ec
+SHA1: a4c58cc55607b9ab2ad28dfbde52d94420f5f1d2
+SHA256: 5a603889325b118f4679dcbc2a35cb298798e1bcf5e399ec67775fc1afd1d44e
+SHA512: 9c1a9dd0f9b291be33f54b19255fbf1042d865d50711e125996a1bb38110280f00b8c0cbec41aeaa1dc17ef4cbca60f271c38af61cfcabfcdfd4b65164b26c19
+Description: Curto graphical application store
+
 Package: curto-suite
 Architecture: all
 Version: 0.7.0
@@ -350,6 +431,21 @@ MD5sum: 3c3399358673c455d110359d064793fa
 SHA1: 718e8a4bc3e0dff23df42c273022a9f02424a7b3
 SHA256: fe24382471bf1220db1484905e0e3d387e6a19c07b60140afc6c4a13f51c4fd2
 SHA512: cecdad3efc0bf7bba10a985be12759cc4d05d0127c7cd8ad60582995d8e1feddfb299178676b3aae9690afb02b82a0deeab02c6348f9e09f40086e85ed623fd2
+Description: Complete Curto application suite
+
+Package: curto-suite
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: curto-cli (= 1.0.0), curto-center (= 1.0.0), curto-store (= 1.0.0), curto-tools (= 1.0.0), curto-exe (= 1.0.0), curto-vpn (= 1.0.0), curto-diagnostics (= 1.0.0)
+Filename: pool/main/curto-suite_1.0.0_all.deb
+Size: 576
+MD5sum: ba26393a33383cfd763e4b077f9b8f3f
+SHA1: e7eb17bf243b1f81ec665c8d51b92769e4e0cbbf
+SHA256: 75d5e601b0b5ff6c2270044b46d379976a47cc760b5d210e0799f941a22cf256
+SHA512: 1e20c601c298a5220df7f6dbee818c96d8b3981a32d23365f241e40f0d59640c6803ea8ea17a7afa298dc91973436d4a1238439773a20e7dcde78bea8ac69722
 Description: Complete Curto application suite
 
 Package: curto-tools
@@ -420,6 +516,23 @@ SHA256: 4fae9e0813be3a315679ead7623eb62d0331370bdd176cac22ee64dd50769674
 SHA512: 9483a822454ae9ddd03c7e567b648603bccd6d253823793df9acca0625d01225a3a5f3f66b01b4332f612b930bfd9c2e374c825bf09c12ebdd4fb18fb5d451da
 Description: Curto diagnostics and gaming tools
 
+Package: curto-tools
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: curto-cli (= 1.0.0), python3, python3-pyqt5, power-profiles-daemon, gamemode, mangohud, pavucontrol
+Breaks: curto-center (<< 0.7.0)
+Replaces: curto-center (<< 0.7.0)
+Filename: pool/main/curto-tools_1.0.0_all.deb
+Size: 5542
+MD5sum: b526e246f6d0cbf8ebe89ad21681041f
+SHA1: 2468b6066b8e8c2769e5babfaa1e33a2ab22ec4b
+SHA256: 1dc60f93f63f26bf2d28391874470ef9b18d06575f64fa04b02e4e19d82592a6
+SHA512: b17d67ca43bf953facda13d959eb662a07bfeed26cf4af46c46c8504fab5af744b8d83d067339e9b4a58c7bf5c806993803af59410f6dc3874f71ffab58086d3
+Description: Curto diagnostics and gaming tools
+
 Package: curto-vpn
 Architecture: amd64
 Version: 0.8.0
@@ -463,5 +576,20 @@ MD5sum: c0a564971dbd1af98cacba45835fe0f8
 SHA1: b2a67ba41b19eae3ec6696e3cb03e97c54ecf6cd
 SHA256: 008dc8ffef9c0c5e7ae6ca628f692cf4821ae964cfae219e5b4746ad4085c2ea
 SHA512: 28c377f902de1a4ea6d502db8c03327b17063b52902b97a8a500fc638b72c2aae952b9e558f4179c48093b1839bbaec916ad6acda990ac0022e32ce40c1d463b
+Description: Curto VPN and Xray proxy manager
+
+Package: curto-vpn
+Architecture: amd64
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: Curto OS project <curto@users.noreply.github.com>
+Depends: python3, python3-pyqt5, network-manager, network-manager-openvpn, curl
+Filename: pool/main/curto-vpn_1.0.0_amd64.deb
+Size: 16434108
+MD5sum: 188d3de33b473e25af0172f8633a4e01
+SHA1: b8cafac897d70d3f49c4acbe580d11e38e22bdf5
+SHA256: a2a7a91a7e939910cef5b632803114ee2366ef4af6f7a73b529736cd9abea5fe
+SHA512: d11a63213c812ac154a7f432a8c27c02d6250b6036620149870a29c200594aa647089e09a9a584006db316d5d18e253ba9fa69fc4b58abe91995dc2e81880688
 Description: Curto VPN and Xray proxy manager
 
