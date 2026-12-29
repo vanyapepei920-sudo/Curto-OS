@@ -1,10 +1,28 @@
 #!/usr/bin/env python3
 """Original Curto Liquid Xcursor artwork, rendered at native cursor sizes."""
-import math,os,sys,subprocess,tempfile,pathlib,struct
+import math,os,sys,subprocess,tempfile,pathlib,struct,ctypes
+from PIL import Image
 out=pathlib.Path(sys.argv[1]).resolve();out.mkdir(parents=True,exist_ok=True)
 target=out/"cursors";target.mkdir(exist_ok=True)
 (out/"index.theme").write_text("[Icon Theme]\nName=Curto Liquid\nComment=Original frosted cyan Curto cursor theme\nInherits=breeze_cursors,Adwaita\n")
 SIZES=(24,32,48,64)
+IMAGE_TYPE=0xfffd0002
+def write_xcursor(path,frames):
+    # Xcursor image chunks use little-endian ARGB32 with premultiplied alpha.
+    chunks=[]
+    for size,hx,hy,png,delay in frames:
+        im=Image.open(png).convert("RGBA");w,h=im.size
+        pixels=bytearray()
+        for r,g,b,a in im.getdata():
+            pixels.extend(((b*a+127)//255,(g*a+127)//255,(r*a+127)//255,a))
+        chunks.append((size,struct.pack("<9I",36,IMAGE_TYPE,size,1,w,h,hx,hy,delay)+pixels))
+    offset=16+12*len(chunks)
+    with path.open("wb") as stream:
+        stream.write(struct.pack("<4sIII",b"Xcur",16,0x10000,len(chunks)))
+        for size,chunk in chunks:
+            stream.write(struct.pack("<3I",IMAGE_TYPE,size,offset));offset+=len(chunk)
+        for _,chunk in chunks:stream.write(chunk)
+
 gradient='<defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ffff"/><stop offset=".52" stop-color="#b6efff"/><stop offset="1" stop-color="#50bad8"/></linearGradient></defs>'
 def path(d,fill="url(#glass)",stroke="#10243a",width=1.5):
     return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>'
@@ -103,9 +121,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 src=work/f"{name}-{size}-{i}.svg";png=src.with_suffix(".png")
                 src.write_text(svg(body),encoding="utf-8")
                 subprocess.run(["rsvg-convert","-w",str(size),"-h",str(size),"-o",str(png),str(src)],check=True)
-                lines.append(f"{size} {hx} {hy} {png}"+(" 80" if len(frames)>1 else ""))
-        conf=work/(name+".conf");conf.write_text("\n".join(lines)+"\n")
-        subprocess.run(["xcursorgen",str(conf),str(target/name)],check=True)
+                lines.append((size,hx,hy,png,80 if len(frames)>1 else 0))
+        write_xcursor(target/name,lines)
         for alias in aliases.get(name,"").split():
             (target/alias).symlink_to(name)
     src=work/"preview.svg";src.write_text(svg(arrow()))
@@ -117,4 +134,13 @@ for name,(frames,_) in shapes.items():
     assert magic==b"Xcur" and n==len(SIZES)*len(frames),(name,n)
     sizes={struct.unpack_from("<III",data,header+12*i)[1] for i in range(n)}
     assert sizes==set(SIZES),(name,sizes)
+lib=ctypes.CDLL("libXcursor.so.1")
+lib.XcursorFilenameLoadImages.argtypes=[ctypes.c_char_p,ctypes.c_int]
+lib.XcursorFilenameLoadImages.restype=ctypes.c_void_p
+lib.XcursorImagesDestroy.argtypes=[ctypes.c_void_p]
+for name in shapes:
+    for size in SIZES:
+        images=lib.XcursorFilenameLoadImages(os.fsencode(target/name),size)
+        assert images,(name,size)
+        lib.XcursorImagesDestroy(images)
 print("CURTO_CURSOR_THEME_OK",len(shapes),"states")

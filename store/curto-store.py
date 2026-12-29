@@ -5,6 +5,7 @@ from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QFrame,QVBoxLayout,QHBoxLayout,QGridLayout,QScrollArea,QListWidget,QPushButton,QLineEdit,QComboBox,QMessageBox,QProgressBar,QTextEdit)
 # name, APT package, Flatpak app ID, category, description, icon
 APPS=[
+ ("Curto Desktop Beta","curto-shell","","Curto","Собственная графическая оболочка Curto","preferences-desktop"),
  ("Curto Liquid Cursor","curto-cursor","","Curto","Фирменная тема курсоров","preferences-desktop-mouse"),
  ("Curto Recovery","curto-diagnostics","","Curto","Локальная диагностика и восстановление системы","utilities-system-monitor"),
  ("Curto VPN","curto-vpn","","Curto","VPN, Xray и импорт конфигураций провайдера","network-vpn"),
@@ -80,7 +81,7 @@ class Store(QWidget):
   outer=QHBoxLayout(self);outer.setContentsMargins(17,17,17,17);outer.setSpacing(15)
   rail=QFrame();rail.setObjectName("rail");rail.setFixedWidth(190);r=QVBoxLayout(rail);r.setContentsMargins(12,18,12,14);r.setSpacing(12)
   brand=QLabel("CURTO STORE");brand.setObjectName("brand");r.addWidget(brand)
-  small=QLabel("Liquid 1.0.1");small.setObjectName("muted");r.addWidget(small)
+  small=QLabel("Liquid 1.1");small.setObjectName("muted");r.addWidget(small)
   self.nav=QListWidget();self.nav.addItems(CATEGORIES);r.addWidget(self.nav,1)
   self.remote_btn=QPushButton("Подключить Flathub");self.remote_btn.clicked.connect(self.enable_flathub);r.addWidget(self.remote_btn)
   full=QPushButton("Полный системный каталог");full.clicked.connect(lambda:self.launch(["plasma-discover"]));r.addWidget(full)
@@ -281,7 +282,7 @@ def main():
   w.apt_known={x[1] for x in APPS if x[1]};w.loaded_apt=True
   assert any(x["name"]=="Blender" for x in w.items("Графика","blender",0))
   assert len(w.items("Игры","",0))>3
-  assert len(w.items("Curto","",0))==7
+  assert len(w.items("Curto","",0))==8
   w.show();app.processEvents();w.render();app.processEvents()
   assert w.grab().save("/tmp/curto-store-preview.png")
   print("CURTO_STORE_UI_OK");return 0

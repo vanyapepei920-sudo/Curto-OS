@@ -1,4 +1,4 @@
-# Curto OS Liquid 1.0.1 — cursor update
+# Curto OS Liquid 1.1.0 — desktop beta
 
 Ubuntu 24.04 LTS based Linux distribution for x86-64 computers, with its own dark Liquid-inspired desktop styling, installer front end, application suite and signed APT archive.
 
@@ -15,11 +15,12 @@ sha256sum -c SHA256SUMS
 
 Write the verified ISO to a USB drive using a trusted ISO writer. This erases the selected USB drive. Back up files before installing; boot from the USB and choose Install Curto OS. Read the installer disk choices carefully.
 
-## New in 1.0.1
+## New in 1.1.0
+- Curto Desktop (Beta): original X11 shell, Openbox window manager, searchable menu and task dock.
 - Original Curto Liquid Xcursor theme, 24–64 px, animation and desktop settings integration.
 
 ## Included
-- Five desktop options: Liquid, KDE Plasma, Xfce offline; GNOME and Cinnamon need internet.
+- Six desktop options: Curto (Beta), Liquid, KDE Plasma, Xfce offline; GNOME and Cinnamon need internet.
 - Graphical Wi-Fi setup, optional local diagnostics portal (localhost:7192), and native authenticated recovery utility.
 - Curto Store, Settings and Support, Tools, CLI, experimental EXE Lab, VPN and Recovery.
 - Signed APT updates and Ubuntu security updates; Curto package updates available via apt.

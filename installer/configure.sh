@@ -5,6 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 session=plasma
 case "$1" in
  liquid) ;;
+ curto) session=curto; rm -f /etc/xdg/autostart/curto-liquid.desktop ;;
  kde) rm -f /etc/xdg/autostart/curto-liquid.desktop ;;
  xfce) session=xfce; rm -f /etc/xdg/autostart/curto-liquid.desktop ;;
  gnome) session=gnome; packages="gnome-shell gnome-session nautilus gnome-terminal"; rm -f /etc/xdg/autostart/curto-liquid.desktop ;;

@@ -22,7 +22,7 @@ pkgs={}
 for stanza in data.decode().split('\n\n'):
     fields=dict(line.split(': ',1) for line in stanza.splitlines() if ': ' in line and not line.startswith(' '))
     if fields.get('Version')==version:pkgs[fields.get('Package')]=fields
-for name in ('curto-cli','curto-center','curto-store','curto-tools','curto-exe','curto-vpn','curto-diagnostics','curto-cursor','curto-suite'):
+for name in ('curto-cli','curto-center','curto-store','curto-tools','curto-exe','curto-vpn','curto-diagnostics','curto-cursor','curto-shell','curto-suite'):
     assert name in pkgs,name
 print('CURTO_SIGNED_ARCHIVE_OK',version)
 PY

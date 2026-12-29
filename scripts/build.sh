@@ -31,10 +31,13 @@ sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-tools --self-tes
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-exe --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-vpn --self-test
 sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-repair --self-test
+sudo chroot rootfs env QT_QPA_PLATFORM=offscreen /usr/bin/curto-shell --self-test
 sudo chroot rootfs /usr/bin/curto-exe --run /usr/share/curto-exe/examples/message-box.exe
 sudo chroot rootfs update-desktop-database /usr/share/applications
 mkdir -p installer-previews
 sudo cp rootfs/usr/share/icons/CurtoLiquid/preview.png installer-previews/curto-cursor.png
+sudo cp rootfs/tmp/curto-shell-preview.png rootfs/tmp/curto-dock-preview.png installer-previews/
+sudo rm rootfs/tmp/curto-shell-preview.png rootfs/tmp/curto-dock-preview.png
 sudo cp rootfs/tmp/curto-store-preview.png installer-previews/
 sudo rm rootfs/tmp/curto-store-preview.png
 sudo cp rootfs/tmp/curto-tools-preview.png installer-previews/
@@ -57,7 +60,7 @@ sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid
 rsvg-convert desktop/wallpaper.svg -o glass.png
 sudo install -Dm644 glass.png rootfs/usr/share/backgrounds/curto-liquid.png
 sudo install -Dm644 desktop/CurtoLiquid.colors rootfs/usr/share/color-schemes/CurtoLiquid.colors
-printf 'Curto OS Liquid 1.0.1\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 1.1.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo sed -i '/^instances:$/a - id: curto\n  module: shellprocess\n  config: curto.conf' rootfs/etc/calamares/settings.conf
 sudo sed -i '/^  - shellprocess@logs/i\  - shellprocess@curto' rootfs/etc/calamares/settings.conf
 grep -q 'shellprocess@curto' rootfs/etc/calamares/settings.conf
@@ -68,14 +71,16 @@ script:
   - "/usr/local/sbin/curto-configure liquid on"
 EOF
 # Exercise actual offline target configuration with both diagnostic preferences.
-sudo chroot rootfs /usr/local/sbin/curto-configure liquid off
+sudo chroot rootfs /usr/local/sbin/curto-configure curto off
+sudo grep -qx 'Session=/usr/share/xsessions/curto.desktop' rootfs/var/lib/sddm/state.conf
 sudo test -f rootfs/etc/curto/diagnostics-disabled
 sudo test ! -L rootfs/etc/systemd/system/multi-user.target.wants/curto-diagnostics.service
 sudo chroot rootfs /usr/local/sbin/curto-configure liquid on
+sudo install -Dm644 desktop/liquid.desktop rootfs/etc/xdg/autostart/curto-liquid.desktop
 sudo test ! -e rootfs/etc/curto/diagnostics-disabled
 sudo test -L rootfs/etc/systemd/system/multi-user.target.wants/curto-diagnostics.service
 sudo grep -q '^Session=/usr/share/.*plasma.desktop$' rootfs/var/lib/sddm/state.conf
-printf 'Curto OS Liquid 1.0.1\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
+printf 'Curto OS Liquid 1.1.0\nBase: Ubuntu 24.04 LTS\n' | sudo tee rootfs/etc/curto-release
 sudo install -Dm755 desktop/live-check.sh rootfs/usr/local/sbin/curto-live-check
 sudo install -Dm644 desktop/live-check.service rootfs/etc/systemd/system/curto-live-check.service
 sudo mkdir -p rootfs/etc/systemd/system/multi-user.target.wants

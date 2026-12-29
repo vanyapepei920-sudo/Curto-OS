@@ -82,12 +82,18 @@ put 644 diagnostics/README.md usr/share/doc/curto-diagnostics/README.md
 for script in postinst prerm postrm; do put 755 "diagnostics/$script" "DEBIAN/$script"; done
 finish curto-diagnostics 'python3, python3-pyqt5, pkexec, init-system-helpers, systemd, desktop-file-utils, xdg-utils' 'Local read-only diagnosis and authenticated repair'
 start curto-cursor
-python3 cursor/build-theme.py "$root/usr/share/icons/CurtoLiquid"
+/usr/bin/python3 cursor/build-theme.py "$root/usr/share/icons/CurtoLiquid"
 put 755 cursor/apply.sh usr/bin/curto-cursor-apply
 put 644 cursor/curto-cursor.desktop usr/share/applications/curto-cursor.desktop
 put 644 cursor/curto-cursor-init.desktop etc/xdg/autostart/curto-cursor-init.desktop
 put 644 cursor/README.md usr/share/doc/curto-cursor/README.md
 finish curto-cursor 'desktop-file-utils' 'Original Curto Liquid Xcursor theme'
+start curto-shell
+put 755 shell/curto-shell.py usr/bin/curto-shell
+put 755 shell/session.sh usr/bin/curto-session
+put 644 shell/curto-session.desktop usr/share/xsessions/curto.desktop
+put 644 shell/README.md usr/share/doc/curto-shell/README.md
+finish curto-shell "curto-cursor (= $version), python3, python3-pyqt5, python3-xlib, openbox, x11-utils, libglib2.0-bin, policykit-1-gnome, network-manager-gnome, xdg-utils" 'Curto independent X11 desktop shell (beta)'
 start curto-suite
-finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version), curto-diagnostics (= $version), curto-cursor (= $version)" 'Complete Curto application suite'
+finish curto-suite "curto-cli (= $version), curto-center (= $version), curto-store (= $version), curto-tools (= $version), curto-exe (= $version), curto-vpn (= $version), curto-diagnostics (= $version), curto-cursor (= $version), curto-shell (= $version)" 'Complete Curto application suite'
 (cd "$out" && sha256sum curto-*_"$version"_*.deb > CURTO-DEBS.sha256 && sha256sum -c CURTO-DEBS.sha256)
