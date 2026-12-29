@@ -4,20 +4,12 @@ Ubuntu 24.04 LTS based Linux distribution for x86-64 computers, with its own dar
 
 ## Download / Скачать
 
-Public release assets: download all numbered ISO parts, PARTS.sha256 and SHA256SUMS. Download assemble-iso.py if you want automatic local reassembly and verification. GitHub limits each release asset to under 2 GiB; the ISO is split into parts to accommodate this limit. A complete ZIP containing the ISO is also provided in GitHub Actions (sign-in required).
+You must sign in to GitHub to download the complete ZIP containing the ISO from GitHub Actions. Use the main download button in the project README. No public split ISO assets are distributed.
+
+Extract the ZIP and verify SHA256SUMS before using the ISO.
 
 Linux / macOS:
 ```bash
-python3 assemble-iso.py
-```
-Windows (with Python installed):
-```powershell
-py assemble-iso.py
-```
-On Linux you can also concatenate the parts and check the hash:
-```bash
-sha256sum -c PARTS.sha256
-cat Curto-Liquid-amd64.iso.part* > Curto-Liquid-amd64.iso
 sha256sum -c SHA256SUMS
 ```
 

@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths-ignore:
       - 'README.md'
+      - 'RELEASE-NOTES.md'
+      - 'scripts/publish-release.sh'
+      - 'scripts/update-download.py'
+      - 'scripts/remove-public-iso.py'
+      - '.github/workflows/liquid.yml'
+      - '.github/workflows/remove-public-iso.yml'
   workflow_dispatch:
 permissions:
   contents: write

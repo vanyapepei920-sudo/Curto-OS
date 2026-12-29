@@ -1,11 +1,13 @@
 # Curto OS Liquid 1.0.0
 
 <!-- DOWNLOADS:START -->
-[![Скачать Curto OS Liquid](https://img.shields.io/badge/DOWNLOAD-CURTO%20OS-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/releases/tag/liquid-1.0.0)
+> **Важно:** для скачивания необходимо [войти в GitHub](https://github.com/login).
+>
+> **Important:** you must [sign in to GitHub](https://github.com/login) before downloading.
 
-**Public release / Публичный релиз:** ISO разделён на части, авторизация не нужна. / ISO parts; no sign-in required.
+[![Скачать Curto OS Liquid 1.0.0](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.37%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52488250764/artifacts/18131088303)
 
-**[Скачать полный ISO в ZIP / Full ISO ZIP](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52488250764/artifacts/18131088303)** — 5.37 GB. Требуется авторизация в GitHub / GitHub sign-in required. Доступен до / available until 2027-03-29.
+**Curto Liquid 1.0.0 · ISO в ZIP / ISO inside ZIP · 5.37 GB.** Доступен до / available until 2027-03-29. Распакуйте ZIP и проверьте SHA256SUMS.
 <!-- DOWNLOADS:END -->
 
 Curto OS — независимый Linux-дистрибутив на базе Ubuntu 24.04 LTS / Kubuntu, amd64, с собственным оформлением Liquid и набором системных приложений. / Independent Ubuntu-based Linux distribution for x86-64 computers.
@@ -20,8 +22,8 @@ Curto OS — независимый Linux-дистрибутив на базе U
 
 ## Установка / Installation
 
-1. Download the ISO ZIP (or all numbered parts and manifests from the public release).
-2. Extract the ZIP or run the included `assemble-iso.py` with Python 3 to verify/reassemble the ISO. See [release notes](RELEASE-NOTES.md).
+1. Sign in to GitHub and download the ISO ZIP using the button above.
+2. Extract the ZIP and verify the ISO using SHA256SUMS. See [release notes](RELEASE-NOTES.md).
 3. Write the verified ISO to a USB drive (erases that USB drive). Back up your computer first.
 4. Boot the USB and choose Install Curto OS. Review disk partitioning carefully.
 
