@@ -1,13 +1,13 @@
-# Curto OS Liquid 1.0.0
+# Curto OS Liquid 1.1.1
 
 <!-- DOWNLOADS:START -->
 > **Важно:** для скачивания необходимо [войти в GitHub](https://github.com/login).
 >
 > **Important:** you must [sign in to GitHub](https://github.com/login) before downloading.
 
-[![Скачать Curto OS Liquid 1.0.0](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.37%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52488250764/artifacts/18131088303)
+[![Скачать Curto OS Liquid 1.1.1](https://img.shields.io/badge/DOWNLOAD%20CURTO%20OS-5.37%20GB-1677D2?style=for-the-badge)](https://github.com/vanyapepei920-sudo/Curto-OS/actions/runs/52538945759/artifacts/18151999343)
 
-**Curto Liquid 1.0.0 · ISO в ZIP / ISO inside ZIP · 5.37 GB.** Доступен до / available until 2027-03-29. Распакуйте ZIP и проверьте SHA256SUMS.
+**Curto Liquid 1.1.1 · ISO в ZIP / ISO inside ZIP.** Доступен до / available until 2027-03-29. Распакуйте ZIP и проверьте SHA256SUMS.
 <!-- DOWNLOADS:END -->
 
 Curto OS — независимый Linux-дистрибутив на базе Ubuntu 24.04 LTS / Kubuntu, amd64, с собственным оформлением Liquid и набором системных приложений. / Independent Ubuntu-based Linux distribution for x86-64 computers.
